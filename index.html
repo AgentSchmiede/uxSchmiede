@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UXSchmiede – Vorschau</title>
+<link rel="stylesheet" href="brand/themes/uxschmiede/branding.css">
+<link rel="stylesheet" href="brand/design-system/src/components/Button.css">
+<link rel="stylesheet" href="brand/design-system/src/components/Header.css">
+<link rel="stylesheet" href="brand/design-system/src/components/FormField.css">
+<link rel="stylesheet" href="brand/design-system/src/components/Chip.css">
+<link rel="stylesheet" href="brand/design-system/src/components/SelectionControl.css">
+<link rel="stylesheet" href="brand/design-system/src/components/Toggle.css">
+<link rel="stylesheet" href="brand/design-system/src/components/Card.css">
+<link rel="stylesheet" href="brand/design-system/src/components/Alert.css">
+<style>
+  /* Vorschau-Seite: nur Tokens, keine Einzelwerte. */
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--color-bg-default);
+    color: var(--color-text-default);
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-300);
+    line-height: 1.5;
+  }
+  .page { max-width: var(--width-page); margin: 0 auto; padding: var(--space-layout-s) var(--space-layout-gutter) var(--space-layout-l); }
+  .section { margin-top: var(--space-layout-m); }
+  .caption {
+    margin: 0 0 var(--space-gap-l);
+    font-family: var(--font-family-caption);
+    font-size: var(--font-size-400);
+    letter-spacing: var(--letter-spacing-caps);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  h1, h2 { font-family: var(--font-family-heading); font-weight: var(--weight-regular); margin: 0 0 var(--space-gap-m); line-height: 1.15; }
+  h1 { font-size: var(--font-size-700, var(--font-size-600)); }
+  h2 { font-size: var(--font-size-500); }
+  .lead { max-width: 40rem; font-size: var(--font-size-400); margin: 0 0 var(--space-gap-xl); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-gap-m); align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--space-gap-xl); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-gap-l); }
+  .swatch { padding: var(--space-inset-s); background: var(--color-surface-default); border-radius: var(--radius-surface-m); }
+  .swatch__color { aspect-ratio: 1; border-radius: var(--radius-control-l); }
+  .swatch__label {
+    display: block; margin-top: var(--space-inset-s); padding: var(--space-100) var(--space-200);
+    background: var(--color-neutral-dark-500); color: var(--color-text-inverse);
+    border-radius: var(--radius-control-m); text-align: center;
+    font-family: var(--font-family-caption); font-size: var(--font-size-200); letter-spacing: var(--letter-spacing-caps);
+  }
+  .swatch__name { display: block; margin-top: var(--space-100); font-size: var(--font-size-200); color: var(--color-text-muted); text-align: center; }
+  .stack { display: grid; gap: var(--space-gap-fields); max-width: 28rem; }
+  .panel { padding: var(--space-inset-l); background: var(--color-surface-default); border-radius: var(--radius-surface-m); }
+  a { color: var(--color-text-accent2); }
+
+  /* Vorläufig, bis das Core-Token color.action.primary.border da ist: Gelb mit Ink-Rahmen. */
+  .button--primary { border: var(--border-width-default) solid var(--color-action-primary-border, var(--color-neutral-dark-900)); }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="site-header__brand">
+      <a class="site-header__logo" href="#">UXSchmiede</a>
+    </div>
+    <nav class="site-header__nav" aria-label="Hauptnavigation">
+      <a class="site-header__nav-item site-header__nav-item--current" href="#" aria-current="page">Start</a>
+      <a class="site-header__nav-item" href="#">Leistungen</a>
+      <a class="site-header__nav-item" href="#">Arbeiten</a>
+      <a class="site-header__nav-item" href="#">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <p class="caption">Your Subheading is here</p>
+  <h1>Your Heading is here</h1>
+  <p class="lead">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat. Mehr dazu im <a href="#">Leitfaden</a>.</p>
+  <div class="row">
+    <button class="button button--primary button--m">Termin anfragen</button>
+    <button class="button button--secondary button--m">Mehr erfahren</button>
+    <button class="button button--tertiary button--m">Abbrechen</button>
+  </div>
+
+  <section class="section">
+    <p class="caption">Farben</p>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch__color" style="background:var(--color-neutral-light-0)"></div><span class="swatch__label">#FBF9F6</span><span class="swatch__name">Karten</span></div>
+      <div class="swatch"><div class="swatch__color" style="background:var(--color-neutral-light-50)"></div><span class="swatch__label">#F7F2EA</span><span class="swatch__name">Hell</span></div>
+      <div class="swatch"><div class="swatch__color" style="background:var(--color-neutral-light-100)"></div><span class="swatch__label">#EADFCD</span><span class="swatch__name">Seite</span></div>
+      <div class="swatch"><div class="swatch__color" style="background:var(--color-accent1-50)"></div><span class="swatch__label">#EEFEAA</span><span class="swatch__name">Primary</span></div>
+      <div class="swatch"><div class="swatch__color" style="background:var(--color-neutral-light-500)"></div><span class="swatch__label">#7B868B</span><span class="swatch__name">Grau</span></div>
+      <div class="swatch"><div class="swatch__color" style="background:var(--color-neutral-dark-500)"></div><span class="swatch__label">#4A5255</span><span class="swatch__name">Gedämpft</span></div>
+      <div class="swatch"><div class="swatch__color" style="background:var(--color-neutral-dark-900)"></div><span class="swatch__label">#161819</span><span class="swatch__name">Ink</span></div>
+    </div>
+  </section>
+
+  <section class="section grid">
+    <div class="panel">
+      <p class="caption">Formular</p>
+      <form class="stack" onsubmit="return false">
+        <div class="form-field">
+          <label class="form-field__label" for="n">Name</label>
+          <input class="form-field__input" id="n" value="Alex Beispiel">
+        </div>
+        <div class="form-field">
+          <label class="form-field__label" for="e">E-Mail</label>
+          <input class="form-field__input" id="e" placeholder="name@firma.de">
+        </div>
+        <label class="checkbox">
+          <input class="checkbox__input" type="checkbox" checked>
+          <span class="checkbox__box" aria-hidden="true"><svg class="checkbox__icon" viewBox="0 0 11 11" fill="none"><path d="M1.5 5.5L4.5 8.5L9.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="checkbox__label">Newsletter abonnieren</span>
+        </label>
+        <label class="toggle">
+          <input class="toggle__input" type="checkbox" role="switch" checked>
+          <span class="toggle__track" aria-hidden="true"><span class="toggle__thumb"></span></span>
+          <span class="toggle__label">Erinnerung per Mail</span>
+        </label>
+        <div class="row"><button class="button button--primary button--m">Absenden</button></div>
+      </form>
+    </div>
+    <div>
+      <p class="caption">Auswahl</p>
+      <div class="chip-group" style="margin-bottom: var(--space-gap-xl)">
+        <button class="chip chip--selected" aria-pressed="true">Alle</button>
+        <button class="chip" aria-pressed="false">Research</button>
+        <button class="chip" aria-pressed="false">Workshops</button>
+      </div>
+      <div class="card">
+        <div class="card__header"><h3 class="card__title">Topologic</h3></div>
+        <div class="card__body"><p>Eine Karte auf Creme, Ecken 16 px, Inhalt mit gedämpftem Text.</p></div>
+        <div class="card__footer"><button class="button button--secondary button--s">Ansehen</button></div>
+      </div>
+      <div class="alert alert--danger" role="alert" style="margin-top: var(--space-gap-xl)">
+        <div class="alert__header"><p class="alert__title">Fehler beim Senden</p></div>
+        <p class="alert__body">Bitte prüfe die E-Mail-Adresse.</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,292 @@
+/* Generiert von build.mjs – nicht von Hand ändern. */
+/* DM Sans (Überschriften, Text) und Inria Sans (Captions), selbst gehostet, Latin-Subset, OFL (assets/fonts). */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/dm-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/dm-sans-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/dm-sans-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/dm-sans-latin-500-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/dm-sans-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/dm-sans-latin-700-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inria Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/inria-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inria Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/inria-sans-latin-700-normal.woff2') format('woff2');
+}
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --color-neutral-light-0: #fbf9f6; /** Karten, Flächen (Creme). */
+  --color-neutral-light-50: #f7f2ea; /** Helle Variante. */
+  --color-neutral-light-100: #eadfcd; /** Seite (Sand). */
+  --color-neutral-light-200: #d4cdc0; /** Haarlinie. */
+  --color-neutral-light-300: #bebbb3; /** Stärkere Linie. */
+  --color-neutral-light-400: #a2a5a2;
+  --color-neutral-light-500: #7b868b;
+  --color-neutral-dark-400: #70787c; /** Rahmen von Eingabefeldern: Grau-Blau 500 aus dem Generator, 3.4:1 auf Sand (#7B868B hatte nur 2.8:1). */
+  --color-neutral-dark-500: #4a5255; /** Gedämpfter Text. */
+  --color-neutral-dark-600: #383e41;
+  --color-neutral-dark-700: #2b2f31;
+  --color-neutral-dark-800: #202425;
+  --color-neutral-dark-900: #161819; /** Text, Ink. */
+  --color-neutral-dark-950: #0e0f10;
+  --color-accent1-50: #eefeaa; /** Markenfarbe Gelb #EEFEAA (Seed). Primary-Button mit dunkler Schrift und dunklem Rahmen. */
+  --color-accent1-100: #d8e3ae;
+  --color-accent1-200: #bfce7c;
+  --color-accent1-300: #a8b665;
+  --color-accent1-400: #919f4e;
+  --color-accent1-500: #7b8836;
+  --color-accent1-600: #667124;
+  --color-accent1-700: #515b17;
+  --color-accent1-800: #3e4609;
+  --color-accent1-900: #2b3200;
+  --color-accent2-25: #f3f5f6;
+  --color-accent2-50: #dae0e2;
+  --color-accent2-100: #c2cbcf;
+  --color-accent2-200: #acb6b9;
+  --color-accent2-300: #98a1a4;
+  --color-accent2-400: #848c90;
+  --color-accent2-500: #70787c;
+  --color-accent2-600: #5d6568;
+  --color-accent2-700: #4a5255; /** Grau-Blau #4A5255 (Seed): gedämpfter Text, Sekundäres. */
+  --color-accent2-800: #3a4042;
+  --color-accent2-900: #2a2f30;
+  --color-red-100: #fde7eb; /** Danger-Ramp (Fläche). Karminrot, klar vom Coral getrennt (entschieden 2026-12-07). */
+  --color-red-300: #f4a5b4; /** Danger-Ramp (Border). */
+  --color-red-600: #c81e3c; /** Danger-Ramp (Text auf neutral). */
+  --color-red-800: #7a0f24; /** Danger-Ramp (Text auf Danger-Fläche). */
+  --color-amber-100: #fff1dc; /** Warning-Ramp (Fläche). */
+  --color-amber-300: #f5c27a; /** Warning-Ramp (Border). */
+  --color-amber-600: #9a5800; /** Warning-Ramp (Text, Orange-Bernstein). */
+  --color-amber-800: #5e3500; /** Warning-Ramp (Text auf Fläche). */
+  --color-green-100: #dff5ea; /** Success-Ramp (Fläche). */
+  --color-green-300: #97d8b6; /** Success-Ramp (Border). */
+  --color-green-600: #14794a; /** Success-Ramp (Text auf neutral). */
+  --color-green-800: #0b4429; /** Success-Ramp (Text auf Fläche). */
+  --color-action-tertiary-hover: rgba(0, 0, 0, 0.04); /** Tertiary-Button: Fläche bei Hover (= fill.neutral.subtle). HALBTRANSPARENT. */
+  --color-action-tertiary-active: rgba(0, 0, 0, 0.08); /** Tertiary-Button: Fläche beim Drücken, eine Stufe dunkler als hover. HALBTRANSPARENT. */
+  --color-fill-neutral-subtle: rgba(0, 0, 0, 0.04); /** Neutraler State-Layer, HALBTRANSPARENT (keine Ramp-Ref). DARK MODE: rgba(255,255,255,0.06). */
+  --color-fill-on-inverse-subtle: rgba(255, 255, 255, 0.12); /** State-Layer (Hover) auf bg.inverse, z. B. Buttons im Toast. HALBTRANSPARENT. */
+  --color-backdrop: rgba(0, 0, 0, 0.4); /** Abdunklung hinter Overlays (Mobil-Navigation, Dialog). HALBTRANSPARENT (keine Ramp-Ref). Gleicher Wert wie scrim.start, andere Rolle. */
+  --color-scrim-start: rgba(0, 0, 0, 0.4); /** Abdunklung über Fotos, Startpunkt eines Verlaufs (40 % Schwarz), damit heller Text darauf lesbar bleibt. HALBTRANSPARENT (keine Ramp-Ref). */
+  --color-scrim-end: rgba(0, 0, 0, 0); /** Endpunkt des Scrim-Verlaufs (transparent). */
+  --color-danger-text: #a3172f; /** Etwas dunkler als Rot 600 des Core, damit Fehlertext auch auf Sand 4.5:1 hat. */
+  --space-100: 0.25rem; /** Roh-Leiter, kleinste Stufe (z. B. Innenabstand einer Pille). */
+  --space-200: 0.5rem; /** Roh-Leiter. */
+  --space-300: 0.75rem; /** Roh-Leiter. */
+  --space-400: 1rem; /** Roh-Leiter. */
+  --space-450: 1.125rem; /** Roh-Leiter, Zwischenstufe (entschieden 2026-12-07): Innenabstand und Iconhöhe zwischen 16 und 24. */
+  --space-500: 1.5rem; /** Roh-Leiter. */
+  --space-600: 2rem; /** Roh-Leiter. */
+  --space-700: 3rem; /** Roh-Leiter. */
+  --space-800: 4rem; /** Roh-Leiter. */
+  --space-900: 6rem; /** Roh-Leiter. */
+  --space-none: 0; /** Kein Abstand. */
+  --radius-control-s: 2px; /** Checkbox, kleine Chips. */
+  --radius-control-m: 4px; /** Button, Input, Segmented. */
+  --radius-control-l: 8px; /** Grosse Controls. */
+  --radius-surface-m: 16px; /** Karten wie im Moodboard. */
+  --radius-surface-l: 48px; /** Große dekorative Flächen (z. B. Hero-/Section-Ecken). Stärker gerundet als Card, aber kein Pill/Full. */
+  --radius-full: 999px; /** Radio, Toggle, Avatare. */
+  --size-control-s: 2rem; /** Control-Höhe klein. */
+  --size-control-m: 2.5rem; /** Control-Höhe mittel (Standard). */
+  --size-control-l: 3rem; /** Control-Höhe gross. */
+  --size-button-m: 3rem; /** Button-Höhe M – hervorgehobene Buttons, z. B. Hero-CTA. */
+  --size-button-l: 3.5rem; /** Button-Höhe L – Ausnahme: prominenter Button allein in einer Section (Landingpage). */
+  --size-listbox-max-options: 15; /** Höchstens so viele Optionen zeigt die Listbox von Select und Combobox, dann scrollt sie. Gezählt wird nach Anzahl, nicht nach Höhe (listbox.js). Reicht das Fenster nicht, endet sie am Fensterrand. */
+  --size-field-min: 12.5rem; /** Mindestbreite von Form Field, Select und Combobox. In schmalen Containern höchstens 100 %. */
+  --size-field-max: 48rem; /** Maximale Breite von Form Field, Select und Combobox (Desktop). Darunter füllen sie den Container. */
+  --size-icon-s: 1rem; /** Icon neben Body-Text (body.s/label). */
+  --size-icon-sm: 1.125rem; /** Icon zwischen s (16) und m (20), z. B. neben Label in Controls mit 40 px Höhe (entschieden 2026-12-07). */
+  --size-icon-m: 1.25rem; /** Icon neben Body-Text (body.m). */
+  --size-icon-l: 1.5rem; /** Icon in grossen Containern (Avatar-lg, Hero). */
+  --size-avatar-s: 2.25rem; /** Avatar klein (Inline, List-Item). */
+  --size-avatar-m: 3rem; /** Avatar mittel (Standard). */
+  --size-avatar-l: 4rem; /** Avatar gross (Profil-Header). */
+  --size-progress: 0.375rem; /** Höhe eines Fortschrittsbalkens (Track und Balken). */
+  --size-indicator: 0.125rem; /** Dicke des aktiven Tab-Indikators (Unterstrich). */
+  --size-check: 1.125rem; /** Seitenlänge Checkbox / Durchmesser Radio. */
+  --size-check-icon: 0.6875rem; /** Häkchen in der Checkbox. */
+  --size-radio-dot: 0.5rem; /** Punkt im ausgewählten Radio. */
+  --size-sidebar-tab: 4.875rem; /** Höhe eines Tabs in der Sidebar-Leiste (Icon + Label-Pille, Innenabstand 16px oben/unten). */
+  --size-toggle-height: 1.25rem; /** Toggle-Track-Höhe. */
+  --size-toggle-width: 2.25rem; /** Toggle-Track-Breite. */
+  --size-status-dot: 0.375rem; /** Punkt im Status Chip. */
+  --size-dot: 0.625rem; /** Punkt-Indikator (Carousel-Pagination), sichtbare Größe. Trefferfläche: size.dot-target. */
+  --size-dot-target: 1.5rem; /** Mindest-Trefferfläche kleiner Steuerpunkte (WCAG 2.5.8 Target Size, 24×24 CSS-px). */
+  --font-size-100: 0.6875rem; /** Typo-Roh-Leiter. */
+  --font-size-200: 0.875rem; /** Typo-Roh-Leiter. */
+  --font-size-300: 1rem; /** Typo-Roh-Leiter. */
+  --font-size-400: 1.125rem; /** Typo-Roh-Leiter. */
+  --font-size-500: 1.5rem; /** Typo-Roh-Leiter. */
+  --font-size-600: 2rem; /** Typo-Roh-Leiter. */
+  --weight-regular: 400; /** Gewicht-Achse (frei kombinierbar). */
+  --weight-medium: 500; /** Gewicht-Achse. */
+  --weight-bold: 700; /** Gewicht-Achse. */
+  --letter-spacing-caption: -0.01em; /** Leicht engeres Tracking für Captions in Gemischtschreibung (mit weight.medium). Wirkt kompakter, ohne Condensed-Schnitt. Nicht für Versalien. */
+  --letter-spacing-caps: 0.08em; /** Tracking für Versalien-Text (Eyebrows, Section-Labels mit text-transform: uppercase). */
+  --font-family-heading: 'DM Sans', system-ui, sans-serif; /** Display/Heading-Familie: Kadwa (Serif), in Überschriften immer weight.bold (700). */
+  --font-family-body: 'DM Sans', system-ui, sans-serif; /** Lauftext-Familie. */
+  --font-family-caption: 'Inria Sans', system-ui, sans-serif; /** Captions, Subheadlines in Versalien. */
+  --width-prose: 65ch; /** Lesebreite. */
+  --width-content: 64rem; /** Inhaltsbereich. */
+  --width-page: 80rem; /** Seitenbegrenzung. */
+  --width-sidebar: 6.25rem; /** Schmale Sidebar-Leiste (Icon oben, Label darunter). */
+  --width-sidebar-drawer: 14rem; /** Overlay-Drawer der Sidebar (Level 2 + Level 3). */
+  --border-width-default: 1px; /** Standard-Rahmenstärke, z. B. Secondary Button, Alert, Chip. */
+  --border-width-control: 1.5px; /** Rahmen von Checkbox und Radio. */
+  --border-width-focus: 2px; /** Stärke des Fokusrings (focusVisible). */
+  --opacity-disabled: 0.5; /** Opacity für deaktivierte interaktive Elemente. */
+  --opacity-muted: 0.5; /** Zurückgenommenes Element, das bedienbar bleibt, z. B. Chevron im Ruhezustand. Nicht für disabled. */
+  --z-index-header: 100; /** Sticky Header. */
+  --z-index-dropdown: 200; /** Aufgeklappte Listbox von Select und Combobox. */
+  --z-index-sidebar: 210; /** Sidebar mit Drawer, liegt über offenen Listboxen. */
+  --z-index-banner: 300; /** Schwebender Banner am unteren Rand. */
+  --z-index-toast: 350; /** Toasts, über dem Banner, unter Overlays. */
+  --z-index-overlay: 400; /** Mobil-Overlay der Navigation und modale Ebenen, über allem. */
+  --offset-icon-text: 2px; /** Optischer Versatz: Icon top-align mit der ersten Textzeile (line-height-Ausgleich). */
+  --offset-focus: 2px; /** Abstand des Fokusrings zum Element. */
+  --elevation-s: 0px 0px 4px 0px #00000018; /** Gleichmäßiger Halo (Licht von oben). Dark Mode: Schatten tragen schlecht. */
+  --elevation-m: 0px 4px 8px 0px #00000026; /** Elevation mittel. Karten, Listboxen. */
+  --elevation-l: 0px 8px 24px 0px #0000002e; /** Elevation gross. Modals, Flyouts. */
+  --duration-100: 100ms; /** Primitive Dauer. In Components nur über motion.duration.* */
+  --duration-150: 150ms; /** Primitive Dauer. In Components nur über motion.duration.* */
+  --duration-200: 200ms; /** Primitive Dauer. In Components nur über motion.duration.* */
+  --duration-300: 300ms; /** Primitive Dauer. In Components nur über motion.duration.* */
+  --color-text-default: var(--color-neutral-dark-900); /** Standard-Textfarbe / Ink. Hell-Modus. */
+  --color-text-muted: var(--color-neutral-dark-500); /** Gedämpfter Text (Slate). Hell-Modus. */
+  --color-text-inverse: var(--color-neutral-light-0); /** Text auf gekippter Fläche (weiss). */
+  --color-text-on-fill: var(--color-neutral-dark-900); /** Schrift auf Gelb: Ink (16:1). Gelb ist zu hell für weiße Schrift. */
+  --color-text-accent1: var(--color-accent1-700); /** Coral als Text auf hell (selten; Coral ist v. a. Fill). >=4.5:1. */
+  --color-text-accent2: var(--color-neutral-dark-900); /** Links in Ink, unterstrichen. */
+  --color-selected-none: var(--color-accent2-400); /** Toggle an, Checkbox: Grau-Blau 400, Ink-Knopf darauf 5.2:1. */
+  --color-selected-hover: var(--color-accent2-500);
+  --color-unselected-none: var(--color-neutral-dark-400); /** Fläche eines ausgeschalteten Controls (Toggle aus). Gleicher Wert wie border.input, mind. 3:1 gegen die Fläche. */
+  --color-unselected-hover: var(--color-neutral-dark-500); /** Hover = eine Ramp-Stufe dunkler als none. */
+  --color-action-secondary-hover: var(--color-accent2-50); /** Secondary-Button: Fläche bei Hover. */
+  --color-action-secondary-active: var(--color-accent2-100); /** Secondary-Button: Fläche beim Drücken, eine Stufe dunkler als hover. */
+  --color-action-primary-none: var(--color-accent1-50); /** Gelb. */
+  --color-action-primary-hover: var(--color-accent1-100); /** Eine Stufe dunkler. */
+  --color-action-primary-active: var(--color-accent1-200); /** Zwei Stufen dunkler. */
+  --color-border-default: var(--color-neutral-light-200); /** Standard-Rahmen (Hairline). Hell-Modus. */
+  --color-border-strong: var(--color-neutral-light-300); /** Stärkerer Rahmen. */
+  --color-border-contrast: var(--color-neutral-dark-400); /** Rahmen, der als Grenze erkennbar sein muss (WCAG 1.4.11). Mind. 3:1 auf bg.default (3,4:1), bg.variant (3,5:1) und surface.default/Weiß (3,7:1), z. B. gestrichelte Hinweisbox. Eingabefelder: border.input. */
+  --color-border-input: var(--color-neutral-dark-400); /** Rahmen von Eingabefeldern und Auswahl-Controls (Input, Select, Combobox, Checkbox, Radio). Mind. 3:1 auf allen hellen Flächen (bg.default, bg.variant, surface.*), WCAG 1.4.11. Nicht für Cards/Trennlinien – dort border.default. */
+  --color-border-focus: var(--color-neutral-dark-900); /** Fokusring in Ink. */
+  --color-border-accent1: var(--color-neutral-dark-900); /** Rahmen zu Gelb: Ink. */
+  --color-border-accent2: var(--color-accent2-600); /** Sky-Border (Secondary-Control, KI-NATIV). */
+  --color-border-accent1-subtle: var(--color-accent1-300);
+  --color-border-accent2-subtle: var(--color-accent2-200); /** Rahmen einer Sky-getönten Fläche (fill.accent2.subtle/subtler): eine Spur dunkler als die Fläche. Getönte Flächen bekommen nie einen grauen Rahmen. */
+  --color-fill-accent1-solid: var(--color-accent1-50); /** Gelbe Vollfläche (aktuelle Seite). */
+  --color-fill-accent1-subtle: var(--color-accent1-50);
+  --color-fill-accent2-solid: var(--color-accent2-400);
+  --color-fill-accent2-subtle: var(--color-accent2-50); /** Blass getöntes Sky (KI-Layer-Fläche). */
+  --color-fill-accent2-subtler: var(--color-accent2-25); /** Noch blasseres Sky: angehakte Zeile in der Mehrfachauswahl (List Item). text.accent2 darauf 4.86:1. */
+  --color-bg-default: var(--color-neutral-light-100); /** Seite (Paper). Hell-Modus. Dark: neutral.dark.900 (Ink). */
+  --color-bg-variant: var(--color-neutral-light-50); /** Background-Variante. Hell-Modus. */
+  --color-bg-inverse: var(--color-neutral-dark-900); /** Gekippte, dunkle Fläche (Hero-Balken, Footer). Text darauf text.inverse (>=4.5:1). */
+  --color-surface-default: var(--color-neutral-light-0); /** Card/Panel (weiss, elevated). Hell-Modus. Dark: neutral.dark.800. */
+  --color-surface-variant: var(--color-neutral-light-50); /** Surface-Variante. Hell-Modus. */
+  --color-danger-surface: var(--color-red-100); /** Danger-Fläche (blasse Box). */
+  --color-danger-on-surface: var(--color-red-800); /** Text auf der Danger-Fläche. */
+  --color-danger-border: var(--color-red-300); /** Rand der Danger-Fläche. */
+  --color-warning-text: var(--color-amber-600); /** Warning-Text auf neutralem Grund. */
+  --color-warning-surface: var(--color-amber-100); /** Warning-Fläche. */
+  --color-warning-on-surface: var(--color-amber-800); /** Text auf Warning-Fläche. */
+  --color-warning-border: var(--color-amber-300); /** Rand der Warning-Fläche. */
+  --color-positive-text: var(--color-green-600); /** Success-Text auf neutralem Grund. */
+  --color-positive-surface: var(--color-green-100); /** Success-Fläche. */
+  --color-positive-on-surface: var(--color-green-800); /** Text auf Success-Fläche. */
+  --color-positive-border: var(--color-green-300); /** Rand der Success-Fläche. */
+  --color-info-text: var(--color-accent2-600); /** Info-Text auf neutralem Grund (5.2:1 auf Weiß). */
+  --color-info-surface: var(--color-accent2-50); /** Info-Fläche. */
+  --color-info-on-surface: var(--color-accent2-800); /** Text auf Info-Fläche (8.1:1). */
+  --color-info-border: var(--color-accent2-300); /** Rand der Info-Fläche. */
+  --space-inset-xs: var(--space-100); /** Innenabstand sehr klein (4px), z. B. vertikal in der Sidebar-Pille. */
+  --space-inset-s: var(--space-200); /** Innenabstand klein. */
+  --space-inset-m: var(--space-400); /** Innenabstand mittel. */
+  --space-inset-ml: var(--space-450); /** Innenabstand zwischen m und l (18px), z. B. Listeneinträge und kompakte Karten. */
+  --space-inset-l: var(--space-500); /** Innenabstand gross. */
+  --space-inset-xl: var(--space-700); /** Innenabstand extra-gross, z. B. große dekorative Karten (48px). */
+  --space-inset-xxl: var(--space-800); /** Innenabstand doppelt-extra-gross (64px), eine Leiterstufe über inset.xl. Z. B. großzügige Hero-Flächen. */
+  --space-gap-s: var(--space-100); /** Geschwisterabstand klein (4px). Bis 2026-12-07 6px; die 6 fiel mit dem Aufräumen der Leiter weg. */
+  --space-gap-m: var(--space-300); /** Geschwisterabstand mittel. */
+  --space-gap-l: var(--space-400); /** Geschwisterabstand gross. */
+  --space-gap-xl: var(--space-500); /** Geschwisterabstand extra-gross (24px), eine Leiterstufe über gap.lg. Z. B. Punkte einer Hauptnavigation, Spalten eines Bildrasters. */
+  --space-gap-control: var(--space-200); /** Abstand zwischen Control oder Status-Icon und seinem Text (8px): Checkbox/Radio ↔ Label, Alert-Icon ↔ Text. */
+  --space-gap-question: var(--space-400); /** Abstand zwischen Fragetext (Legend einer Auswahlgruppe) und den Antwort-Cards bzw. Feldern darunter (16px). */
+  --space-gap-fields: var(--space-500); /** Abstand zwischen Formularfeldern (Form Field, Select, Auswahlgruppe, Textarea) untereinander und nebeneinander (24px). */
+  --space-gap-actions: var(--space-700); /** Schutzraum vor Aktionsknöpfen: vom letzten Eingabefeld (Input, Auswahl, Card) bis zu Buttons wie „Weiter“ oder „Absenden“. Mindestens 40px, daher Leiterstufe 48px. */
+  --space-layout-s: var(--space-600); /** Sektionsabstand klein. */
+  --space-layout-m: var(--space-700); /** Sektionsabstand mittel. */
+  --space-layout-l: var(--space-900); /** Sektionsabstand gross. */
+  --space-layout-gutter: var(--space-500); /** Horizontaler Seitenrand (links/rechts), z. B. Header-Padding. */
+  --size-button-s: var(--size-control-m); /** Button-Höhe S = Standard. Immer gleich hoch wie alle Controls (size.control.m), damit beides in einer Reihe kombinierbar ist. */
+  --text-style-heroshot: clamp(var(--font-size-500), 3.2vw, 3rem)/1.1 var(--font-family-heading); /** Nur für die H1 im Hero. Fluid zwischen fontSize.500 (24px) und 48px über die Viewport-Breite. Gewicht separat. */
+  --text-style-headline-s: var(--font-size-400)/1.3 var(--font-family-heading); /** Headline klein. Heading-Familie, 18px. */
+  --text-style-headline-m: var(--font-size-500)/1.3 var(--font-family-heading); /** Headline mittel. Heading-Familie, 24px. */
+  --text-style-headline-l: var(--font-size-600)/1.3 var(--font-family-heading); /** Headline gross. Heading-Familie, 32px. */
+  --text-style-title-s: var(--font-size-200)/1.4 var(--font-family-heading); /** Title klein. Heading-Familie, 14px. */
+  --text-style-title-m: var(--font-size-300)/1.4 var(--font-family-heading); /** Heading-Familie. Grösse 16 (beschlossen). */
+  --text-style-title-l: var(--font-size-400)/1.4 var(--font-family-heading); /** Heading-Familie. Grösse 18 (beschlossen). */
+  --text-style-body-s: var(--font-size-200)/1.5 var(--font-family-body); /** Body klein. Body-Familie, 14px. */
+  --text-style-body-m: var(--font-size-300)/1.5 var(--font-family-body); /** Body mittel. Body-Familie, 16px. */
+  --text-style-body-l: var(--font-size-400)/1.5 var(--font-family-body); /** Body gross. Body-Familie, 18px. */
+  --text-style-body-xl: var(--font-size-500)/1.5 var(--font-family-body); /** Body-Familie, 24px – matcht headline-m in der Größe für hervorgehobene Body-Textblöcke ohne Wechsel zur Heading-Familie. */
+  --text-style-label: var(--font-size-100)/1.3 var(--font-family-body); /** Label. Body-Familie, 11px. */
+  --text-style-caption-subline: var(--font-size-400)/1.3 var(--font-family-caption); /** Caption (Body-Familie). Subline/Deck unter grossen Überschriften. 18px, eng. */
+  --text-style-caption-meta: var(--font-size-200)/1.4 var(--font-family-caption); /** Caption (Body-Familie). Meta/Zeitstempel/Bildunterschrift. 14px, line-height 1.4. */
+  --motion-duration-default: var(--duration-100); /** Standard für direktes Feedback: Hover, Active. */
+  --motion-duration-fast: var(--duration-150); /** Für größere Elemente, die verschwinden, z. B. Dialog. */
+  --motion-duration-moderate: var(--duration-200); /** Fokus, Disabled. */
+  --motion-duration-slow: var(--duration-300); /** Elemente, die erscheinen oder verschwinden, z. B. der Spinner im Ladezustand. */
+  --color-text-accent1-on-variant: var(--color-text-accent1); /** accent1 als Text auf bg.variant. Standard = text.accent1; eine Brand setzt eine dunklere Stufe, wenn ihr bg.variant getönt ist und sonst 4.5:1 nicht reicht. */
+  --color-text-accent2-on-variant: var(--color-text-accent2); /** accent2 (Links) auf bg.variant. Standard = text.accent2; bei getöntem bg.variant dunklere Stufe setzen (>=4.5:1). */
+  --color-border-on-variant: var(--color-border-default); /** Trennlinie auf bg.variant. Standard = border.default; bei getöntem bg.variant einen passenden Ton setzen, sonst wirkt die Linie fremd. */
+}

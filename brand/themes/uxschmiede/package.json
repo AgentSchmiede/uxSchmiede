@@ -1,0 +1,15 @@
+{
+  "name": "@agentschmiede/brand-uxschmiede",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node ../../design-system/scripts/check-brand.mjs tokens.json"
+  },
+  "devDependencies": {
+    "@fontsource/dm-sans": "^5.0.0",
+    "@fontsource/inria-sans": "^5.0.0",
+    "style-dictionary": "^4.0.0"
+  }
+}
