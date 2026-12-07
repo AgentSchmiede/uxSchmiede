@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "check": "node ../../design-system/scripts/check-brand.mjs tokens.json"
+    "check": "node ../../design-system/scripts/check-brand.mjs tokens.json",
+    "figma": "node ../../design-system/scripts/build-figma-plugin.mjs tokens.json --name UXSchmiede --file AgentschmiedeDesigns --page \"Design System\" --out figma-plugin"
   },
   "devDependencies": {
     "@fontsource/dm-sans": "^5.0.0",
     "@fontsource/inria-sans": "^5.0.0",
-    "style-dictionary": "^4.0.0"
+    "style-dictionary": "^4.0.0",
+    "yaml": "^2.9.1"
   }
 }
