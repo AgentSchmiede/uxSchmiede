@@ -180,7 +180,7 @@
   --width-sidebar: 6.25rem; /** Schmale Sidebar-Leiste (Icon oben, Label darunter). */
   --width-sidebar-drawer: 14rem; /** Overlay-Drawer der Sidebar (Level 2 + Level 3). */
   --border-width-default: 1px; /** Standard-Rahmenstärke, z. B. Secondary Button, Alert, Chip. */
-  --border-width-control: 1.5px; /** Rahmen von Checkbox und Radio. */
+  --border-width-control: 1px; /** Rand von Checkbox und Radio: 1 px, passend zum kantigen, feinen Look (entschieden 2026-12-07 in Figma). */
   --border-width-focus: 2px; /** Stärke des Fokusrings (focusVisible). */
   --opacity-disabled: 0.5; /** Opacity für deaktivierte interaktive Elemente. */
   --opacity-muted: 0.5; /** Zurückgenommenes Element, das bedienbar bleibt, z. B. Chevron im Ruhezustand. Nicht für disabled. */
@@ -206,10 +206,10 @@
   --color-text-on-image: var(--color-neutral-light-0); /** Text auf Fotos und Bildflächen (Hero-Headline über Bild). Bleibt in hell und dunkel gleich. Kontrast hängt am Bild: immer mit Abdunklung (color.backdrop o. ä.) oder ausreichend dunklem Bildbereich, mind. 4.5:1. Aus Paw Holidays übernommen (2026-12-07). */
   --color-text-accent1: var(--color-accent1-700); /** Coral als Text auf hell (selten; Coral ist v. a. Fill). >=4.5:1. */
   --color-text-accent2: var(--color-neutral-dark-900); /** Links in Ink, unterstrichen. */
-  --color-selected-none: var(--color-accent2-400); /** Toggle an, Checkbox: Grau-Blau 400, Ink-Knopf darauf 5.2:1. */
-  --color-selected-hover: var(--color-accent2-500);
-  --color-unselected-none: var(--color-neutral-dark-400); /** Fläche eines ausgeschalteten Controls (Toggle aus). Gleicher Wert wie border.input, mind. 3:1 gegen die Fläche. */
-  --color-unselected-hover: var(--color-neutral-dark-500); /** Hover = eine Ramp-Stufe dunkler als none. */
+  --color-selected-none: var(--color-accent1-50); /** Checkbox, Radio, Toggle an: Gelb wie der Primary-Button (entschieden 2026-12-07 in Figma). Abgrenzung über selected.border. */
+  --color-selected-hover: var(--color-accent1-100); /** Hover eine Stufe dunkler. */
+  --color-unselected-none: var(--color-neutral-light-200); /** Toggle aus: helle Schiene, Abgrenzung über den Ink-Rand (Variante B, entschieden 2026-12-07). Ink-Knopf darauf 9,6:1. */
+  --color-unselected-hover: var(--color-neutral-light-300); /** Hover eine Stufe dunkler, Ink-Knopf 9,3:1. */
   --color-action-secondary-hover: var(--color-accent2-50); /** Secondary-Button: Fläche bei Hover. */
   --color-action-secondary-active: var(--color-accent2-100); /** Secondary-Button: Fläche beim Drücken, eine Stufe dunkler als hover. */
   --color-action-primary-none: var(--color-accent1-50); /** Gelb. */
@@ -294,5 +294,12 @@
   --motion-duration-slow: var(--duration-300); /** Elemente, die erscheinen oder verschwinden, z. B. der Spinner im Ladezustand. */
   --color-text-accent1-on-variant: var(--color-text-accent1); /** accent1 als Text auf bg.variant. Standard = text.accent1; eine Brand setzt eine dunklere Stufe, wenn ihr bg.variant getönt ist und sonst 4.5:1 nicht reicht. */
   --color-text-accent2-on-variant: var(--color-text-accent2); /** accent2 (Links) auf bg.variant. Standard = text.accent2; bei getöntem bg.variant dunklere Stufe setzen (>=4.5:1). */
+  --color-selected-border: var(--color-action-primary-border); /** Ink-Rand um die gelbe Auswahl, wie beim Primary-Button. */
+  --color-unselected-border: var(--color-action-primary-border); /** Ink-Rand der ausgeschalteten Schiene, wie bei der gelben Auswahl. */
   --color-border-on-variant: var(--color-border-default); /** Trennlinie auf bg.variant. Standard = border.default; bei getöntem bg.variant einen passenden Ton setzen, sonst wirkt die Linie fremd. */
+  --color-indicator-none: var(--color-fill-accent2-solid); /** Carousel-Punkte in Grau-Blau (entschieden 2026-12-07 in Figma). */
+  --color-indicator-hover: var(--color-border-accent1); /** Punkt-Indikator unter dem Zeiger. */
+  --color-indicator-current: var(--color-fill-accent1-solid); /** Aktueller Punkt („wo bin ich“, ADR 0007). */
+  --color-indicator-border: var(--color-action-primary-border); /** Ink-Rand um den gelben aktuellen Punkt, sonst auf Weiß kaum sichtbar. */
+  --color-avatar-info-border: var(--color-border-contrast); /** Rand des Avatars im Ton info (entschieden 2026-12-07 in Figma). */
 }
