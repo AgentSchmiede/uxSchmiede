@@ -77,15 +77,15 @@
   --color-neutral-dark-900: #161819; /** Text, Ink. */
   --color-neutral-dark-950: #0e0f10;
   --color-accent1-50: #eefeaa; /** Markenfarbe Gelb #EEFEAA (Seed). Primary-Button mit dunkler Schrift und dunklem Rahmen. */
-  --color-accent1-100: #d8e3ae;
-  --color-accent1-200: #bfce7c;
-  --color-accent1-300: #a8b665;
-  --color-accent1-400: #919f4e;
-  --color-accent1-500: #7b8836;
-  --color-accent1-600: #667124;
-  --color-accent1-700: #515b17;
-  --color-accent1-800: #3e4609;
-  --color-accent1-900: #2b3200;
+  --color-accent1-100: #d4eb45; /** Hover des Primary-Buttons. */
+  --color-accent1-200: #bdd233; /** Pressed des Primary-Buttons. */
+  --color-accent1-300: #a6b92c;
+  --color-accent1-400: #90a124;
+  --color-accent1-500: #7a891e;
+  --color-accent1-600: #657217;
+  --color-accent1-700: #515b14;
+  --color-accent1-800: #3e4517;
+  --color-accent1-900: #2c3113;
   --color-accent2-25: #f3f5f6;
   --color-accent2-50: #dae0e2;
   --color-accent2-100: #c2cbcf;
@@ -131,7 +131,7 @@
   --radius-control-s: 2px; /** Checkbox, kleine Chips. */
   --radius-control-m: 4px; /** Button, Input, Segmented. */
   --radius-control-l: 8px; /** Grosse Controls. */
-  --radius-surface-m: 16px; /** Karten wie im Moodboard. */
+  --radius-surface-m: 8px; /** Kantig: Karten und Flächen 8 px (entschieden 07.12.2026). */
   --radius-surface-l: 48px; /** Große dekorative Flächen (z. B. Hero-/Section-Ecken). Stärker gerundet als Card, aber kein Pill/Full. */
   --radius-full: 999px; /** Radio, Toggle, Avatare. */
   --size-control-s: 2rem; /** Control-Höhe klein. */
@@ -203,6 +203,7 @@
   --color-text-muted: var(--color-neutral-dark-500); /** Gedämpfter Text (Slate). Hell-Modus. */
   --color-text-inverse: var(--color-neutral-light-0); /** Text auf gekippter Fläche (weiss). */
   --color-text-on-fill: var(--color-neutral-dark-900); /** Schrift auf Gelb: Ink (16:1). Gelb ist zu hell für weiße Schrift. */
+  --color-text-on-image: var(--color-neutral-light-0); /** Text auf Fotos und Bildflächen (Hero-Headline über Bild). Bleibt in hell und dunkel gleich. Kontrast hängt am Bild: immer mit Abdunklung (color.backdrop o. ä.) oder ausreichend dunklem Bildbereich, mind. 4.5:1. Aus Paw Holidays übernommen (2026-12-07). */
   --color-text-accent1: var(--color-accent1-700); /** Coral als Text auf hell (selten; Coral ist v. a. Fill). >=4.5:1. */
   --color-text-accent2: var(--color-neutral-dark-900); /** Links in Ink, unterstrichen. */
   --color-selected-none: var(--color-accent2-400); /** Toggle an, Checkbox: Grau-Blau 400, Ink-Knopf darauf 5.2:1. */
@@ -214,6 +215,7 @@
   --color-action-primary-none: var(--color-accent1-50); /** Gelb. */
   --color-action-primary-hover: var(--color-accent1-100); /** Eine Stufe dunkler. */
   --color-action-primary-active: var(--color-accent1-200); /** Zwei Stufen dunkler. */
+  --color-action-primary-border: var(--color-neutral-dark-900); /** Ink-Rahmen um das helle Gelb (Core v1.2.0). */
   --color-border-default: var(--color-neutral-light-200); /** Standard-Rahmen (Hairline). Hell-Modus. */
   --color-border-strong: var(--color-neutral-light-300); /** Stärkerer Rahmen. */
   --color-border-contrast: var(--color-neutral-dark-400); /** Rahmen, der als Grenze erkennbar sein muss (WCAG 1.4.11). Mind. 3:1 auf bg.default (3,4:1), bg.variant (3,5:1) und surface.default/Weiß (3,7:1), z. B. gestrichelte Hinweisbox. Eingabefelder: border.input. */
@@ -248,6 +250,8 @@
   --color-info-surface: var(--color-accent2-50); /** Info-Fläche. */
   --color-info-on-surface: var(--color-accent2-800); /** Text auf Info-Fläche (8.1:1). */
   --color-info-border: var(--color-accent2-300); /** Rand der Info-Fläche. */
+  --color-logo-primary: var(--color-accent1-600); /** Hauptfarbe der Bildmarke. */
+  --color-logo-secondary: var(--color-neutral-dark-500); /** Zweitfarbe der Bildmarke (z. B. graue Teile). */
   --space-inset-xs: var(--space-100); /** Innenabstand sehr klein (4px), z. B. vertikal in der Sidebar-Pille. */
   --space-inset-s: var(--space-200); /** Innenabstand klein. */
   --space-inset-m: var(--space-400); /** Innenabstand mittel. */
@@ -255,6 +259,7 @@
   --space-inset-l: var(--space-500); /** Innenabstand gross. */
   --space-inset-xl: var(--space-700); /** Innenabstand extra-gross, z. B. große dekorative Karten (48px). */
   --space-inset-xxl: var(--space-800); /** Innenabstand doppelt-extra-gross (64px), eine Leiterstufe über inset.xl. Z. B. großzügige Hero-Flächen. */
+  --space-inset-card: var(--space-200); /** Card eng: 8 px (entschieden 07.12.2026). */
   --space-gap-s: var(--space-100); /** Geschwisterabstand klein (4px). Bis 2026-12-07 6px; die 6 fiel mit dem Aufräumen der Leiter weg. */
   --space-gap-m: var(--space-300); /** Geschwisterabstand mittel. */
   --space-gap-l: var(--space-400); /** Geschwisterabstand gross. */
@@ -263,6 +268,7 @@
   --space-gap-question: var(--space-400); /** Abstand zwischen Fragetext (Legend einer Auswahlgruppe) und den Antwort-Cards bzw. Feldern darunter (16px). */
   --space-gap-fields: var(--space-500); /** Abstand zwischen Formularfeldern (Form Field, Select, Auswahlgruppe, Textarea) untereinander und nebeneinander (24px). */
   --space-gap-actions: var(--space-700); /** Schutzraum vor Aktionsknöpfen: vom letzten Eingabefeld (Input, Auswahl, Card) bis zu Buttons wie „Weiter“ oder „Absenden“. Mindestens 40px, daher Leiterstufe 48px. */
+  --space-gap-card: var(--space-200); /** Abstand in der Card: 8 px. */
   --space-layout-s: var(--space-600); /** Sektionsabstand klein. */
   --space-layout-m: var(--space-700); /** Sektionsabstand mittel. */
   --space-layout-l: var(--space-900); /** Sektionsabstand gross. */
