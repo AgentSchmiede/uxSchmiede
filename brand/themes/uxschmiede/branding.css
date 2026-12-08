@@ -77,15 +77,15 @@
   --color-neutral-dark-900: #161819; /** Text, Ink. */
   --color-neutral-dark-950: #0e0f10;
   --color-accent1-50: #eefeaa; /** Markenfarbe Gelb #EEFEAA (Seed). Primary-Button mit dunkler Schrift und dunklem Rahmen. */
-  --color-accent1-100: #d8e3ae;
-  --color-accent1-200: #bfce7c;
-  --color-accent1-300: #a8b665;
-  --color-accent1-400: #919f4e;
-  --color-accent1-500: #7b8836;
-  --color-accent1-600: #667124;
-  --color-accent1-700: #515b17;
-  --color-accent1-800: #3e4609;
-  --color-accent1-900: #2b3200;
+  --color-accent1-100: #d4eb45; /** Hover des Primary-Buttons. */
+  --color-accent1-200: #bdd233; /** Pressed des Primary-Buttons. */
+  --color-accent1-300: #a6b92c;
+  --color-accent1-400: #90a124;
+  --color-accent1-500: #7a891e;
+  --color-accent1-600: #657217;
+  --color-accent1-700: #515b14;
+  --color-accent1-800: #3e4517;
+  --color-accent1-900: #2c3113;
   --color-accent2-25: #f3f5f6;
   --color-accent2-50: #dae0e2;
   --color-accent2-100: #c2cbcf;
@@ -131,7 +131,7 @@
   --radius-control-s: 2px; /** Checkbox, kleine Chips. */
   --radius-control-m: 4px; /** Button, Input, Segmented. */
   --radius-control-l: 8px; /** Grosse Controls. */
-  --radius-surface-m: 16px; /** Karten wie im Moodboard. */
+  --radius-surface-m: 8px; /** Kantig: Karten und Flächen 8 px (entschieden 07.12.2026). */
   --radius-surface-l: 48px; /** Große dekorative Flächen (z. B. Hero-/Section-Ecken). Stärker gerundet als Card, aber kein Pill/Full. */
   --radius-full: 999px; /** Radio, Toggle, Avatare. */
   --size-control-s: 2rem; /** Control-Höhe klein. */
@@ -180,7 +180,7 @@
   --width-sidebar: 6.25rem; /** Schmale Sidebar-Leiste (Icon oben, Label darunter). */
   --width-sidebar-drawer: 14rem; /** Overlay-Drawer der Sidebar (Level 2 + Level 3). */
   --border-width-default: 1px; /** Standard-Rahmenstärke, z. B. Secondary Button, Alert, Chip. */
-  --border-width-control: 1.5px; /** Rahmen von Checkbox und Radio. */
+  --border-width-control: 1px; /** Rand von Checkbox und Radio: 1 px, passend zum kantigen, feinen Look (entschieden 2026-12-07 in Figma). */
   --border-width-focus: 2px; /** Stärke des Fokusrings (focusVisible). */
   --opacity-disabled: 0.5; /** Opacity für deaktivierte interaktive Elemente. */
   --opacity-muted: 0.5; /** Zurückgenommenes Element, das bedienbar bleibt, z. B. Chevron im Ruhezustand. Nicht für disabled. */
@@ -203,17 +203,19 @@
   --color-text-muted: var(--color-neutral-dark-500); /** Gedämpfter Text (Slate). Hell-Modus. */
   --color-text-inverse: var(--color-neutral-light-0); /** Text auf gekippter Fläche (weiss). */
   --color-text-on-fill: var(--color-neutral-dark-900); /** Schrift auf Gelb: Ink (16:1). Gelb ist zu hell für weiße Schrift. */
+  --color-text-on-image: var(--color-neutral-light-0); /** Text auf Fotos und Bildflächen (Hero-Headline über Bild). Bleibt in hell und dunkel gleich. Kontrast hängt am Bild: immer mit Abdunklung (color.backdrop o. ä.) oder ausreichend dunklem Bildbereich, mind. 4.5:1. Aus Paw Holidays übernommen (2026-12-07). */
   --color-text-accent1: var(--color-accent1-700); /** Coral als Text auf hell (selten; Coral ist v. a. Fill). >=4.5:1. */
   --color-text-accent2: var(--color-neutral-dark-900); /** Links in Ink, unterstrichen. */
-  --color-selected-none: var(--color-accent2-400); /** Toggle an, Checkbox: Grau-Blau 400, Ink-Knopf darauf 5.2:1. */
-  --color-selected-hover: var(--color-accent2-500);
-  --color-unselected-none: var(--color-neutral-dark-400); /** Fläche eines ausgeschalteten Controls (Toggle aus). Gleicher Wert wie border.input, mind. 3:1 gegen die Fläche. */
-  --color-unselected-hover: var(--color-neutral-dark-500); /** Hover = eine Ramp-Stufe dunkler als none. */
+  --color-selected-none: var(--color-accent1-50); /** Checkbox, Radio, Toggle an: Gelb wie der Primary-Button (entschieden 2026-12-07 in Figma). Abgrenzung über selected.border. */
+  --color-selected-hover: var(--color-accent1-100); /** Hover eine Stufe dunkler. */
+  --color-unselected-none: var(--color-neutral-light-200); /** Toggle aus: helle Schiene, Abgrenzung über den Ink-Rand (Variante B, entschieden 2026-12-07). Ink-Knopf darauf 9,6:1. */
+  --color-unselected-hover: var(--color-neutral-light-300); /** Hover eine Stufe dunkler, Ink-Knopf 9,3:1. */
   --color-action-secondary-hover: var(--color-accent2-50); /** Secondary-Button: Fläche bei Hover. */
   --color-action-secondary-active: var(--color-accent2-100); /** Secondary-Button: Fläche beim Drücken, eine Stufe dunkler als hover. */
   --color-action-primary-none: var(--color-accent1-50); /** Gelb. */
   --color-action-primary-hover: var(--color-accent1-100); /** Eine Stufe dunkler. */
   --color-action-primary-active: var(--color-accent1-200); /** Zwei Stufen dunkler. */
+  --color-action-primary-border: var(--color-neutral-dark-900); /** Ink-Rahmen um das helle Gelb (Core v1.2.0). */
   --color-border-default: var(--color-neutral-light-200); /** Standard-Rahmen (Hairline). Hell-Modus. */
   --color-border-strong: var(--color-neutral-light-300); /** Stärkerer Rahmen. */
   --color-border-contrast: var(--color-neutral-dark-400); /** Rahmen, der als Grenze erkennbar sein muss (WCAG 1.4.11). Mind. 3:1 auf bg.default (3,4:1), bg.variant (3,5:1) und surface.default/Weiß (3,7:1), z. B. gestrichelte Hinweisbox. Eingabefelder: border.input. */
@@ -248,13 +250,19 @@
   --color-info-surface: var(--color-accent2-50); /** Info-Fläche. */
   --color-info-on-surface: var(--color-accent2-800); /** Text auf Info-Fläche (8.1:1). */
   --color-info-border: var(--color-accent2-300); /** Rand der Info-Fläche. */
+  --color-logo-primary: var(--color-accent1-600); /** Hauptfarbe der Bildmarke. */
+  --color-logo-secondary: var(--color-neutral-dark-500); /** Zweitfarbe der Bildmarke (z. B. graue Teile). */
+  --color-nav-current-fill: var(--color-neutral-dark-900); /** Ink-Pille der aktuellen Seite in der Sidebar. Gelb wäre auf der gelben Kachel unsichtbar (Lisa, 2026-12-08, Variante C). */
+  --color-nav-current-on-fill: var(--color-neutral-light-0); /** Helle Schrift auf der Ink-Pille. */
   --space-inset-xs: var(--space-100); /** Innenabstand sehr klein (4px), z. B. vertikal in der Sidebar-Pille. */
   --space-inset-s: var(--space-200); /** Innenabstand klein. */
+  --space-inset-sm: var(--space-300); /** Innenabstand zwischen s und m (12px), z. B. kompakte Controls und Felder. */
   --space-inset-m: var(--space-400); /** Innenabstand mittel. */
   --space-inset-ml: var(--space-450); /** Innenabstand zwischen m und l (18px), z. B. Listeneinträge und kompakte Karten. */
   --space-inset-l: var(--space-500); /** Innenabstand gross. */
   --space-inset-xl: var(--space-700); /** Innenabstand extra-gross, z. B. große dekorative Karten (48px). */
   --space-inset-xxl: var(--space-800); /** Innenabstand doppelt-extra-gross (64px), eine Leiterstufe über inset.xl. Z. B. großzügige Hero-Flächen. */
+  --space-inset-card: var(--space-200); /** Card eng: 8 px (entschieden 07.12.2026). */
   --space-gap-s: var(--space-100); /** Geschwisterabstand klein (4px). Bis 2026-12-07 6px; die 6 fiel mit dem Aufräumen der Leiter weg. */
   --space-gap-m: var(--space-300); /** Geschwisterabstand mittel. */
   --space-gap-l: var(--space-400); /** Geschwisterabstand gross. */
@@ -263,6 +271,7 @@
   --space-gap-question: var(--space-400); /** Abstand zwischen Fragetext (Legend einer Auswahlgruppe) und den Antwort-Cards bzw. Feldern darunter (16px). */
   --space-gap-fields: var(--space-500); /** Abstand zwischen Formularfeldern (Form Field, Select, Auswahlgruppe, Textarea) untereinander und nebeneinander (24px). */
   --space-gap-actions: var(--space-700); /** Schutzraum vor Aktionsknöpfen: vom letzten Eingabefeld (Input, Auswahl, Card) bis zu Buttons wie „Weiter“ oder „Absenden“. Mindestens 40px, daher Leiterstufe 48px. */
+  --space-gap-card: var(--space-200); /** Abstand in der Card: 8 px. */
   --space-layout-s: var(--space-600); /** Sektionsabstand klein. */
   --space-layout-m: var(--space-700); /** Sektionsabstand mittel. */
   --space-layout-l: var(--space-900); /** Sektionsabstand gross. */
@@ -288,5 +297,12 @@
   --motion-duration-slow: var(--duration-300); /** Elemente, die erscheinen oder verschwinden, z. B. der Spinner im Ladezustand. */
   --color-text-accent1-on-variant: var(--color-text-accent1); /** accent1 als Text auf bg.variant. Standard = text.accent1; eine Brand setzt eine dunklere Stufe, wenn ihr bg.variant getönt ist und sonst 4.5:1 nicht reicht. */
   --color-text-accent2-on-variant: var(--color-text-accent2); /** accent2 (Links) auf bg.variant. Standard = text.accent2; bei getöntem bg.variant dunklere Stufe setzen (>=4.5:1). */
+  --color-selected-border: var(--color-action-primary-border); /** Ink-Rand um die gelbe Auswahl, wie beim Primary-Button. */
+  --color-unselected-border: var(--color-action-primary-border); /** Ink-Rand der ausgeschalteten Schiene, wie bei der gelben Auswahl. */
   --color-border-on-variant: var(--color-border-default); /** Trennlinie auf bg.variant. Standard = border.default; bei getöntem bg.variant einen passenden Ton setzen, sonst wirkt die Linie fremd. */
+  --color-indicator-none: var(--color-fill-accent2-solid); /** Carousel-Punkte in Grau-Blau (entschieden 2026-12-07 in Figma). */
+  --color-indicator-hover: var(--color-border-accent1); /** Punkt-Indikator unter dem Zeiger. */
+  --color-indicator-current: var(--color-fill-accent1-solid); /** Aktueller Punkt („wo bin ich“, ADR 0007). */
+  --color-indicator-border: var(--color-action-primary-border); /** Ink-Rand um den gelben aktuellen Punkt, sonst auf Weiß kaum sichtbar. */
+  --color-avatar-info-border: var(--color-border-contrast); /** Rand des Avatars im Ton info (entschieden 2026-12-07 in Figma). */
 }

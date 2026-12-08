@@ -35,10 +35,11 @@ Vorschau: `index.html` über einen lokalen Server öffnen, z. B. `python3 -m htt
 | Captions (Versalien) | Inria Sans | `font.family.caption` |
 
 - **Nur hell** (`$extensions.ds.schemes: ["light"]`).
-- **Primary-Button:** Gelb mit Ink-Schrift (16:1) und Ink-Rahmen. Hover und gedrückt eine bzw. zwei Stufen dunkler.
+- **Primary-Button:** Gelb mit Ink-Schrift (16:1) und Ink-Rahmen (`color.action.primary.border`). Hover `#D4EB45`, gedrückt `#BDD233`. Die Skala ist kräftig gesättigt (`--chroma max`), damit Hover und gedrückt nicht grau-oliv wirken.
+- **Kantig:** Karten und Flächen 8 px Radius, Cards mit 8 px Innenabstand und Abstand (`space.inset.card`, `space.gap.card`).
 - **Links, Fokus:** Ink, Links unterstrichen.
 - **Auswahl** (Toggle an, Checkbox, Chips): Grau-Blau.
-- **Skalen** Gelb und Grau-Blau stammen aus dem Generator des Core (`node ../../design-system/scripts/ramp.mjs '#EEFEAA'`), nicht von Hand.
+- **Skalen** Gelb und Grau-Blau stammen aus dem Generator des Core (`node ../../design-system/scripts/ramp.mjs '#EEFEAA' --chroma max`), nicht von Hand.
 - **Angepasst für Kontrast:** Der Rahmen von Eingabefeldern ist `#70787C`, weil `#7B868B` auf Sand nur 2.8:1 hat. Fehlertext ist `#A3172F`, weil das Rot des Core auf Sand nur 4.3:1 hat.
 
 Schriften: DM Sans und Inria Sans, SIL Open Font License, selbst gehostet (`brand/themes/uxschmiede/assets/fonts/`).
