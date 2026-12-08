@@ -252,8 +252,11 @@
   --color-info-border: var(--color-accent2-300); /** Rand der Info-Fläche. */
   --color-logo-primary: var(--color-accent1-600); /** Hauptfarbe der Bildmarke. */
   --color-logo-secondary: var(--color-neutral-dark-500); /** Zweitfarbe der Bildmarke (z. B. graue Teile). */
+  --color-nav-current-fill: var(--color-neutral-dark-900); /** Ink-Pille der aktuellen Seite in der Sidebar. Gelb wäre auf der gelben Kachel unsichtbar (Lisa, 2026-12-08, Variante C). */
+  --color-nav-current-on-fill: var(--color-neutral-light-0); /** Helle Schrift auf der Ink-Pille. */
   --space-inset-xs: var(--space-100); /** Innenabstand sehr klein (4px), z. B. vertikal in der Sidebar-Pille. */
   --space-inset-s: var(--space-200); /** Innenabstand klein. */
+  --space-inset-sm: var(--space-300); /** Innenabstand zwischen s und m (12px), z. B. kompakte Controls und Felder. */
   --space-inset-m: var(--space-400); /** Innenabstand mittel. */
   --space-inset-ml: var(--space-450); /** Innenabstand zwischen m und l (18px), z. B. Listeneinträge und kompakte Karten. */
   --space-inset-l: var(--space-500); /** Innenabstand gross. */
