@@ -1,0 +1,66 @@
+# Baut das Figma-Plugin der Brand bei jeder Änderung an Tokens oder Core und hängt es an ein
+# GitHub-Release. Feste Adresse der aktuellen Fassung:
+#   https://github.com/AgentSchmiede/uxSchmiede/releases/latest/download/uxschmiede-figma-plugin.zip
+# Braucht das Secret DESIGN_SYSTEM_TOKEN (Lesezugriff auf AgentSchmiede/designSystem, privat).
+name: Figma-Plugin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - brand/design-system
+      - brand/themes/uxschmiede/tokens.json
+      - .github/workflows/figma-plugin.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: figma-plugin
+  cancel-in-progress: true
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          token: ${{ secrets.DESIGN_SYSTEM_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Abhängigkeiten
+        run: |
+          npm ci --prefix brand/design-system
+          npm ci --prefix brand/themes/uxschmiede
+
+      - name: Prüfen (Tokens, Skalen, Kontraste)
+        working-directory: brand/themes/uxschmiede
+        run: npm run check
+
+      - name: Plugin bauen
+        working-directory: brand/themes/uxschmiede
+        run: |
+          npm run figma
+          cd figma-plugin && zip -q ../../../../uxschmiede-figma-plugin.zip manifest.json code.js ui.html
+
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CORE=$(node -p "require('./brand/design-system/package.json').version")
+          TAG="figma-plugin-$(date -u +%Y-%m-%d)-${GITHUB_SHA::7}"
+          cat > notes.md <<EOF
+          Figma-Plugin UXSchmiede, gebaut aus Core v${CORE} und Commit ${GITHUB_SHA::7}.
+
+          **Installieren oder aktualisieren**
+          1. Zip herunterladen und in den Plugin-Ordner entpacken (vorhandene Dateien ersetzen).
+          2. Beim ersten Mal in Figma: Plugins → Entwicklung → „Plugin aus Manifest importieren …“ → manifest.json.
+          3. Danach reicht es, das Plugin neu zu starten. Oben im Plugin steht die Core-Version.
+          EOF
+          gh release create "$TAG" uxschmiede-figma-plugin.zip --target "$GITHUB_SHA" \
+            --title "Figma-Plugin · Core v${CORE} · $(date -u +%d.%m.%Y)" --notes-file notes.md --latest
