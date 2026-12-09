@@ -24,7 +24,8 @@ Vorschau: `index.html` über einen lokalen Server öffnen, z. B. `python3 -m htt
 
 Das Plugin baut Variablen und Komponenten der UXSchmiede in Figma (Ablauf: `brand/design-system/docs/figma-plugin.md`).
 
-- **Aktuelle Fassung:** [uxschmiede-figma-plugin.zip](https://github.com/AgentSchmiede/uxSchmiede/releases/latest/download/uxschmiede-figma-plugin.zip). GitHub baut sie bei jeder Änderung an `tokens.json` oder am Core neu (`.github/workflows/figma-plugin.yml`) und legt ein Release an.
+- **Neuer Stand ohne Download:** Das installierte Plugin lädt beim Start den neuesten Bauplan (`data.json` auf dem Branch `figma-data`). Ein neues Zip braucht es nur, wenn das Plugin es selbst meldet.
+- **Aktuelle Fassung (Zip):** [uxschmiede-figma-plugin.zip](https://github.com/AgentSchmiede/uxSchmiede/releases/latest/download/uxschmiede-figma-plugin.zip). GitHub baut sie bei jeder Änderung an `tokens.json` oder am Core neu (`.github/workflows/figma-plugin.yml`) und legt ein Release an.
 - **Lokal bauen:** in `brand/themes/uxschmiede` `npm run figma` → `figma-plugin/`.
 - Das Workflow braucht das Secret `DESIGN_SYSTEM_TOKEN` (Lesezugriff auf das private Repo `AgentSchmiede/designSystem`).
 
