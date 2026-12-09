@@ -122,7 +122,9 @@
   --space-300: 0.75rem; /** Roh-Leiter. */
   --space-400: 1rem; /** Roh-Leiter. */
   --space-450: 1.125rem; /** Roh-Leiter, Zwischenstufe (entschieden 2026-12-07): Innenabstand und Iconhöhe zwischen 16 und 24. */
+  --space-475: 1.25rem; /** 20 px, Card oben/unten ab 361 px Breite. */
   --space-500: 1.5rem; /** Roh-Leiter. */
+  --space-550: 1.75rem; /** 28 px, Card oben/unten ab 600 px Breite. */
   --space-600: 2rem; /** Roh-Leiter. */
   --space-700: 3rem; /** Roh-Leiter. */
   --space-800: 4rem; /** Roh-Leiter. */
@@ -192,8 +194,8 @@
   --z-index-overlay: 400; /** Mobil-Overlay der Navigation und modale Ebenen, über allem. */
   --offset-icon-text: 2px; /** Optischer Versatz: Icon top-align mit der ersten Textzeile (line-height-Ausgleich). */
   --offset-focus: 2px; /** Abstand des Fokusrings zum Element. */
-  --elevation-s: 0px 0px 4px 0px #00000018; /** Gleichmäßiger Halo (Licht von oben). Dark Mode: Schatten tragen schlecht. */
-  --elevation-m: 0px 4px 8px 0px #00000026; /** Elevation mittel. Karten, Listboxen. */
+  --elevation-s: 0px 0px 4px 0px #00000018; /** Gleichmäßiger Halo (Licht von oben), für Teile von Controls (Toggle-Knopf). Content-Flächen wie Cards haben keine Elevation. Dark Mode: Schatten tragen schlecht. */
+  --elevation-m: 0px 4px 8px 0px #00000026; /** Elevation mittel, für schwebende Ebenen. Content-Flächen wie Cards haben keine Elevation. */
   --elevation-l: 0px 8px 24px 0px #0000002e; /** Elevation gross. Modals, Flyouts. */
   --duration-100: 100ms; /** Primitive Dauer. In Components nur über motion.duration.* */
   --duration-150: 150ms; /** Primitive Dauer. In Components nur über motion.duration.* */
@@ -263,6 +265,8 @@
   --space-inset-xl: var(--space-700); /** Innenabstand extra-gross, z. B. große dekorative Karten (48px). */
   --space-inset-xxl: var(--space-800); /** Innenabstand doppelt-extra-gross (64px), eine Leiterstufe über inset.xl. Z. B. großzügige Hero-Flächen. */
   --space-inset-card: var(--space-200); /** Card eng: 8 px (entschieden 07.12.2026). */
+  --space-inset-card-block-m: var(--space-475); /** Card oben/unten ab 361 px Breite: 20 px (entschieden 2026-12-09). */
+  --space-inset-card-block-l: var(--space-550); /** Card oben/unten ab 600 px Breite: 28 px (entschieden 2026-12-09). */
   --space-gap-s: var(--space-100); /** Geschwisterabstand klein (4px). Bis 2026-12-07 6px; die 6 fiel mit dem Aufräumen der Leiter weg. */
   --space-gap-m: var(--space-300); /** Geschwisterabstand mittel. */
   --space-gap-l: var(--space-400); /** Geschwisterabstand gross. */
@@ -307,6 +311,8 @@
   --color-progress-track: var(--color-fill-accent2-solid); /** Schiene grau, damit der gelbe Balken sichtbar ist (Lisa in Figma, 2026-12-09). */
   --color-progress-track-border: var(--color-border-accent1); /** Ink-Rand um die Schiene. */
   --color-avatar-info-border: var(--color-border-contrast); /** Rand des Avatars im Ton info (entschieden 2026-12-07 in Figma). */
+  --space-inset-card-m: var(--space-inset-m); /** Card links/rechts ab 361 px Breite: 16 px (entschieden 2026-12-09). */
+  --space-inset-card-l: var(--space-inset-l); /** Card links/rechts ab 600 px Breite: 24 px (entschieden 2026-12-09). */
   --space-inset-card-block: var(--space-inset-sm); /** Card oben/unten 12 px, seitlich 8 px (Lisa in Figma, 2026-12-09). */
   --space-inset-toast-end: var(--space-inset-sm); /** Toast rechts 12 px (Lisa in Figma, 2026-12-09). */
   --space-inset-chip: var(--space-inset-sm); /** Filter-Chip links und rechts 12 px (Lisa in Figma, 2026-12-09). */
