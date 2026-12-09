@@ -20,6 +20,14 @@ npm run check   # gegen den Core: Tokens, Skalen, Kontraste
 
 Vorschau: `index.html` über einen lokalen Server öffnen, z. B. `python3 -m http.server` im Repo-Ordner.
 
+## Figma-Plugin
+
+Das Plugin baut Variablen und Komponenten der UXSchmiede in Figma (Ablauf: `brand/design-system/docs/figma-plugin.md`).
+
+- **Aktuelle Fassung:** [uxschmiede-figma-plugin.zip](https://github.com/AgentSchmiede/uxSchmiede/releases/latest/download/uxschmiede-figma-plugin.zip). GitHub baut sie bei jeder Änderung an `tokens.json` oder am Core neu (`.github/workflows/figma-plugin.yml`) und legt ein Release an.
+- **Lokal bauen:** in `brand/themes/uxschmiede` `npm run figma` → `figma-plugin/`.
+- Das Workflow braucht das Secret `DESIGN_SYSTEM_TOKEN` (Lesezugriff auf das private Repo `AgentSchmiede/designSystem`).
+
 ## Stil
 
 | Rolle | Wert | Token |
