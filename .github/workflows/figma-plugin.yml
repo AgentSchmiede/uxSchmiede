@@ -24,12 +24,21 @@ jobs:
   plugin:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Secret vorhanden?
+        env:
+          TOKEN: ${{ secrets.DESIGN_SYSTEM_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Secret DESIGN_SYSTEM_TOKEN fehlt. Anlegen unter uxSchmiede → Settings → Secrets and variables → Actions → Repository secrets (nicht Environment, nicht Dependabot)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v5
         with:
           submodules: recursive
           token: ${{ secrets.DESIGN_SYSTEM_TOKEN }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
