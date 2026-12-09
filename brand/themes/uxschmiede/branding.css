@@ -131,7 +131,7 @@
   --radius-control-s: 2px; /** Checkbox, kleine Chips. */
   --radius-control-m: 4px; /** Button, Input, Segmented. */
   --radius-control-l: 8px; /** Grosse Controls. */
-  --radius-surface-m: 8px; /** Kantig: Karten und Flächen 8 px (entschieden 07.12.2026). */
+  --radius-surface-m: 4px; /** Kantig: Karten und Flächen 4 px (Lisa in Figma, 2026-12-09; vorher 8 px). */
   --radius-surface-l: 48px; /** Große dekorative Flächen (z. B. Hero-/Section-Ecken). Stärker gerundet als Card, aber kein Pill/Full. */
   --radius-full: 999px; /** Radio, Toggle, Avatare. */
   --size-control-s: 2rem; /** Control-Höhe klein. */
@@ -309,4 +309,5 @@
   --color-avatar-info-border: var(--color-border-contrast); /** Rand des Avatars im Ton info (entschieden 2026-12-07 in Figma). */
   --space-inset-card-block: var(--space-inset-sm); /** Card oben/unten 12 px, seitlich 8 px (Lisa in Figma, 2026-12-09). */
   --space-inset-toast-end: var(--space-inset-sm); /** Toast rechts 12 px (Lisa in Figma, 2026-12-09). */
+  --space-inset-chip: var(--space-inset-sm); /** Filter-Chip links und rechts 12 px (Lisa in Figma, 2026-12-09). */
 }
