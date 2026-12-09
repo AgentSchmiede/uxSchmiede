@@ -1,5 +1,7 @@
-# Baut das Figma-Plugin der Brand bei jeder Änderung an Tokens oder Core und hängt es an ein
-# GitHub-Release. Feste Adresse der aktuellen Fassung:
+# Baut das Figma-Plugin der Brand bei jeder Änderung an Tokens oder Core.
+# - Bauplan (data.json) auf den Branch figma-data: das installierte Plugin lädt ihn beim Start selbst,
+#   https://raw.githubusercontent.com/AgentSchmiede/uxSchmiede/figma-data/data.json
+# - Zip als GitHub-Release, nötig nur beim ersten Mal und wenn sich die Laufzeit ändert:
 #   https://github.com/AgentSchmiede/uxSchmiede/releases/latest/download/uxschmiede-figma-plugin.zip
 # Braucht das Secret DESIGN_SYSTEM_TOKEN (Lesezugriff auf AgentSchmiede/designSystem, privat).
 name: Figma-Plugin
@@ -56,6 +58,17 @@ jobs:
         run: |
           npm run figma
           cd figma-plugin && zip -q ../../../../uxschmiede-figma-plugin.zip manifest.json code.js ui.html
+
+      - name: Bauplan veröffentlichen (Branch figma-data)
+        run: |
+          mkdir -p /tmp/figma-data && cp brand/themes/uxschmiede/figma-plugin/data.json /tmp/figma-data/
+          cd /tmp/figma-data
+          git init -q -b figma-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -q -m "Bauplan aus ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" figma-data
 
       - name: Release anlegen
         env:
