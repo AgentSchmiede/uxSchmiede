@@ -264,7 +264,6 @@
   --space-inset-l: var(--space-500); /** Innenabstand gross. */
   --space-inset-xl: var(--space-700); /** Innenabstand extra-gross, z. B. große dekorative Karten (48px). */
   --space-inset-xxl: var(--space-800); /** Innenabstand doppelt-extra-gross (64px), eine Leiterstufe über inset.xl. Z. B. großzügige Hero-Flächen. */
-  --space-inset-card: var(--space-200); /** Card eng: 8 px (entschieden 07.12.2026). */
   --space-inset-card-block-m: var(--space-475); /** Card oben/unten ab 361 px Breite: 20 px (entschieden 2026-12-09). */
   --space-inset-card-block-l: var(--space-550); /** Card oben/unten ab 600 px Breite: 28 px (entschieden 2026-12-09). */
   --space-gap-s: var(--space-100); /** Geschwisterabstand klein (4px). Bis 2026-12-07 6px; die 6 fiel mit dem Aufräumen der Leiter weg. */
@@ -311,6 +310,7 @@
   --color-progress-track: var(--color-fill-accent2-solid); /** Schiene grau, damit der gelbe Balken sichtbar ist (Lisa in Figma, 2026-12-09). */
   --color-progress-track-border: var(--color-border-accent1); /** Ink-Rand um die Schiene. */
   --color-avatar-info-border: var(--color-border-contrast); /** Rand des Avatars im Ton info (entschieden 2026-12-07 in Figma). */
+  --space-inset-card: var(--space-inset-sm); /** Card links/rechts bis 360 px Breite: 12 px (entschieden 2026-12-11, vorher 8 px). */
   --space-inset-card-m: var(--space-inset-m); /** Card links/rechts ab 361 px Breite: 16 px (entschieden 2026-12-09). */
   --space-inset-card-l: var(--space-inset-l); /** Card links/rechts ab 600 px Breite: 24 px (entschieden 2026-12-09). */
   --space-inset-card-block: var(--space-inset-sm); /** Card oben/unten 12 px, seitlich 8 px (Lisa in Figma, 2026-12-09). */
