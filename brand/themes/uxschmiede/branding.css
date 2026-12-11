@@ -208,7 +208,6 @@
   --color-text-inverse: var(--color-neutral-light-0); /** Text auf gekippter Fläche (weiss). */
   --color-text-on-fill: var(--color-neutral-dark-900); /** Schrift auf Gelb: Ink (16:1). Gelb ist zu hell für weiße Schrift. */
   --color-text-on-image: var(--color-neutral-light-0); /** Text auf Fotos und Bildflächen (Hero-Headline über Bild). Bleibt in hell und dunkel gleich. Kontrast hängt am Bild: immer mit Abdunklung (color.backdrop o. ä.) oder ausreichend dunklem Bildbereich, mind. 4.5:1. Aus Paw Holidays übernommen (2026-12-07). */
-  --color-text-accent1: var(--color-accent1-700); /** Coral als Text auf hell (selten; Coral ist v. a. Fill). >=4.5:1. */
   --color-text-accent2: var(--color-neutral-dark-900); /** Links in Ink, unterstrichen. */
   --color-selected-none: var(--color-accent1-50); /** Checkbox, Radio, Toggle an: Gelb wie der Primary-Button (entschieden 2026-12-07 in Figma). Abgrenzung über selected.border. */
   --color-selected-hover: var(--color-accent1-100); /** Hover eine Stufe dunkler. */
@@ -299,7 +298,7 @@
   --motion-duration-fast: var(--duration-150); /** Für größere Elemente, die verschwinden, z. B. Dialog. */
   --motion-duration-moderate: var(--duration-200); /** Fokus, Disabled. */
   --motion-duration-slow: var(--duration-300); /** Elemente, die erscheinen oder verschwinden, z. B. der Spinner im Ladezustand. */
-  --color-text-accent1-on-variant: var(--color-text-accent1); /** accent1 als Text auf bg.variant. Standard = text.accent1; eine Brand setzt eine dunklere Stufe, wenn ihr bg.variant getönt ist und sonst 4.5:1 nicht reicht. */
+  --color-text-accent1: var(--color-text-default); /** Text auf Akzentflächen (Flag, aktive Navigation, Avatar highlight): Ink wie text.default (entschieden 2026-12-11). Gelb trägt keine farbige Schrift. */
   --color-text-accent2-on-variant: var(--color-text-accent2); /** accent2 (Links) auf bg.variant. Standard = text.accent2; bei getöntem bg.variant dunklere Stufe setzen (>=4.5:1). */
   --color-selected-border: var(--color-action-primary-border); /** Ink-Rand um die gelbe Auswahl, wie beim Primary-Button. */
   --color-unselected-border: var(--color-action-primary-border); /** Ink-Rand der ausgeschalteten Schiene, wie bei der gelben Auswahl. */
@@ -316,4 +315,5 @@
   --space-inset-card-block: var(--space-inset-sm); /** Card oben/unten 12 px, seitlich 8 px (Lisa in Figma, 2026-12-09). */
   --space-inset-toast-end: var(--space-inset-sm); /** Toast rechts 12 px (Lisa in Figma, 2026-12-09). */
   --space-inset-chip: var(--space-inset-sm); /** Filter-Chip links und rechts 12 px (Lisa in Figma, 2026-12-09). */
+  --color-text-accent1-on-variant: var(--color-text-accent1); /** accent1 als Text auf bg.variant. Standard = text.accent1; eine Brand setzt eine dunklere Stufe, wenn ihr bg.variant getönt ist und sonst 4.5:1 nicht reicht. */
 }
