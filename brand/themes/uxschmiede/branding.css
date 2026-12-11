@@ -133,8 +133,8 @@
   --space-900: 6rem; /** Roh-Leiter. */
   --space-none: 0; /** Kein Abstand. */
   --radius-control-s: 2px; /** Checkbox, kleine Chips. */
-  --radius-control-m: 4px; /** Button, Input, Segmented. */
-  --radius-control-l: 8px; /** Grosse Controls. */
+  --radius-control-m: 2px; /** Button, Input, Segmented: 2 px, kantig wie AgentSchmiede (entschieden 2026-12-11, vorher 4 px). */
+  --radius-control-l: 4px; /** Große Controls: 4 px, wie AgentSchmiede (entschieden 2026-12-11, vorher 8 px). */
   --radius-surface-m: 4px; /** Kantig: Karten und Flächen 4 px (Lisa in Figma, 2026-12-09; vorher 8 px). */
   --radius-surface-l: 48px; /** Große dekorative Flächen (z. B. Hero-/Section-Ecken). Stärker gerundet als Card, aber kein Pill/Full. */
   --radius-full: 999px; /** Radio, Toggle, Avatare. */
