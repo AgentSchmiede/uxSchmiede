@@ -308,7 +308,7 @@
   --color-indicator-hover: var(--color-border-accent1); /** Punkt-Indikator unter dem Zeiger. */
   --color-indicator-current: var(--color-fill-accent1-solid); /** Aktueller Punkt („wo bin ich“, ADR 0007). */
   --color-indicator-border: var(--color-action-primary-border); /** Ink-Rand um den gelben aktuellen Punkt, sonst auf Weiß kaum sichtbar. */
-  --color-progress-track: var(--color-fill-accent2-solid); /** Schiene grau, damit der gelbe Balken sichtbar ist (Lisa in Figma, 2026-12-09). */
+  --color-progress-track: var(--color-nav-current-fill); /** Schiene fast schwarz (Ink, wie navCurrent.fill), der gelbe Balken hebt sich klar ab (entschieden 2026-12-11, vorher Grau accent2.400). */
   --color-progress-track-border: var(--color-border-accent1); /** Ink-Rand um die Schiene. */
   --color-avatar-info-border: var(--color-border-contrast); /** Rand des Avatars im Ton info (entschieden 2026-12-07 in Figma). */
   --space-inset-card-m: var(--space-inset-m); /** Card links/rechts ab 361 px Breite: 16 px (entschieden 2026-12-09). */
