@@ -109,8 +109,10 @@
   --color-green-300: #97d8b6; /** Success-Ramp (Border). */
   --color-green-600: #14794a; /** Success-Ramp (Text auf neutral). */
   --color-green-800: #0b4429; /** Success-Ramp (Text auf Fläche). */
-  --color-action-tertiary-hover: rgba(0, 0, 0, 0.04); /** Tertiary-Button: Fläche bei Hover (= fill.neutral.subtle). HALBTRANSPARENT. */
-  --color-action-tertiary-active: rgba(0, 0, 0, 0.08); /** Tertiary-Button: Fläche beim Drücken, eine Stufe dunkler als hover. HALBTRANSPARENT. */
+  --color-action-secondary-hover: rgba(0, 0, 0, 0.06); /** Secondary-Button: Hover als schwarze Transparenz 6 %, wirkt auf jedem Untergrund (entschieden 2026-12-11). */
+  --color-action-secondary-active: rgba(0, 0, 0, 0.12); /** Secondary-Button: Gedrückt als schwarze Transparenz 12 %, eine Stufe dunkler als Hover (entschieden 2026-12-11). */
+  --color-action-tertiary-hover: rgba(0, 0, 0, 0.06); /** Tertiary-Button: Hover als schwarze Transparenz 6 %, wirkt auf jedem Untergrund (entschieden 2026-12-11). */
+  --color-action-tertiary-active: rgba(0, 0, 0, 0.12); /** Tertiary-Button: Gedrückt als schwarze Transparenz 12 %, eine Stufe dunkler als Hover (entschieden 2026-12-11). */
   --color-fill-neutral-subtle: rgba(0, 0, 0, 0.04); /** Neutraler State-Layer, HALBTRANSPARENT (keine Ramp-Ref). DARK MODE: rgba(255,255,255,0.06). */
   --color-fill-on-inverse-subtle: rgba(255, 255, 255, 0.12); /** State-Layer (Hover) auf bg.inverse, z. B. Buttons im Toast. HALBTRANSPARENT. */
   --color-backdrop: rgba(0, 0, 0, 0.4); /** Abdunklung hinter Overlays (Mobil-Navigation, Dialog). HALBTRANSPARENT (keine Ramp-Ref). Gleicher Wert wie scrim.start, andere Rolle. */
@@ -212,8 +214,6 @@
   --color-selected-hover: var(--color-accent1-100); /** Hover eine Stufe dunkler. */
   --color-unselected-none: var(--color-neutral-light-200); /** Toggle aus: helle Schiene, Abgrenzung über den Ink-Rand (Variante B, entschieden 2026-12-07). Ink-Knopf darauf 9,6:1. */
   --color-unselected-hover: var(--color-neutral-light-300); /** Hover eine Stufe dunkler, Ink-Knopf 9,3:1. */
-  --color-action-secondary-hover: var(--color-accent2-50); /** Secondary-Button: Fläche bei Hover. */
-  --color-action-secondary-active: var(--color-accent2-100); /** Secondary-Button: Fläche beim Drücken, eine Stufe dunkler als hover. */
   --color-action-primary-none: var(--color-accent1-50); /** Gelb. */
   --color-action-primary-hover: var(--color-accent1-100); /** Eine Stufe dunkler. */
   --color-action-primary-active: var(--color-accent1-200); /** Zwei Stufen dunkler. */
