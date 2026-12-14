@@ -203,6 +203,28 @@
   --duration-150: 150ms; /** Primitive Dauer. In Components nur über motion.duration.* */
   --duration-200: 200ms; /** Primitive Dauer. In Components nur über motion.duration.* */
   --duration-300: 300ms; /** Primitive Dauer. In Components nur über motion.duration.* */
+  --duration-800: 800ms; /** Primitive Dauer. In Components nur über motion.duration.* oder material.* */
+  --material-background-dots-color: rgba(0, 0, 0, 0); /** Farbe der Punkte im Raster. Transparent = keine Punkte. Halbtransparent empfohlen, z. B. text.default mit 16–20 % Deckkraft. Nicht-Text, aber dekorativ: keine Kontrastpflicht, Text darüber muss 4.5:1 gegen die hellste Stelle halten. */
+  --material-background-dots-size: 0.125rem; /** Durchmesser eines Punkts. */
+  --material-background-dots-spacing: 2.5rem; /** Abstand der Punkte = Kantenlänge einer Rasterzelle. Das Hover-Gitter nutzt dieselbe Zelle. */
+  --material-background-image: none; /** Bildebene als CSS-Hintergrundebene, z. B. url("/muster.png") center / cover no-repeat. none = kein Bild. Für Illustrationen, die sich nicht aus Tokens bauen lassen (z. B. Punktwelle). Wird in Figma übersprungen. */
+  --material-background-fade-start: 100; /** Vignette: bis hier (in % des Radius) ist die Fläche frei, die Ebenen sind voll sichtbar. 100 = keine Vignette. */
+  --material-background-fade-end: 100; /** Vignette: ab hier (in % des Radius) deckt die Grundfarbe (base) die Ebenen ganz ab. Zwischen start und end läuft sie weich aus. */
+  --material-background-grid-color: rgba(0, 0, 0, 0); /** Linienfarbe des Gitters, das beim Überfahren mit der Maus unter dem Cursor erscheint (Zelle = dots.spacing). Transparent = kein Gitter. Läuft über src/scripts/material.js, aus bei Touch und prefers-reduced-motion. */
+  --material-container-dots-color: rgba(0, 0, 0, 0); /** Farbe der Punkte im Raster. Transparent = keine Punkte. Halbtransparent empfohlen, z. B. text.default mit 16–20 % Deckkraft. Nicht-Text, aber dekorativ: keine Kontrastpflicht, Text darüber muss 4.5:1 gegen die hellste Stelle halten. */
+  --material-container-dots-size: 0.125rem; /** Durchmesser eines Punkts. */
+  --material-container-dots-spacing: 2.5rem; /** Abstand der Punkte = Kantenlänge einer Rasterzelle. Das Hover-Gitter nutzt dieselbe Zelle. */
+  --material-container-image: none; /** Bildebene als CSS-Hintergrundebene, z. B. url("/muster.png") center / cover no-repeat. none = kein Bild. Für Illustrationen, die sich nicht aus Tokens bauen lassen (z. B. Punktwelle). Wird in Figma übersprungen. */
+  --material-container-fade-start: 100; /** Vignette: bis hier (in % des Radius) ist die Fläche frei, die Ebenen sind voll sichtbar. 100 = keine Vignette. */
+  --material-container-fade-end: 100; /** Vignette: ab hier (in % des Radius) deckt die Grundfarbe (base) die Ebenen ganz ab. Zwischen start und end läuft sie weich aus. */
+  --material-container-grid-color: rgba(0, 0, 0, 0); /** Linienfarbe des Gitters, das beim Überfahren mit der Maus unter dem Cursor erscheint (Zelle = dots.spacing). Transparent = kein Gitter. Läuft über src/scripts/material.js, aus bei Touch und prefers-reduced-motion. */
+  --material-card-dots-color: rgba(0, 0, 0, 0); /** Farbe der Punkte im Raster. Transparent = keine Punkte. Halbtransparent empfohlen, z. B. text.default mit 16–20 % Deckkraft. Nicht-Text, aber dekorativ: keine Kontrastpflicht, Text darüber muss 4.5:1 gegen die hellste Stelle halten. */
+  --material-card-dots-size: 0.125rem; /** Durchmesser eines Punkts. */
+  --material-card-dots-spacing: 2.5rem; /** Abstand der Punkte = Kantenlänge einer Rasterzelle. Das Hover-Gitter nutzt dieselbe Zelle. */
+  --material-card-image: none; /** Bildebene als CSS-Hintergrundebene, z. B. url("/muster.png") center / cover no-repeat. none = kein Bild. Für Illustrationen, die sich nicht aus Tokens bauen lassen (z. B. Punktwelle). Wird in Figma übersprungen. */
+  --material-card-fade-start: 100; /** Vignette: bis hier (in % des Radius) ist die Fläche frei, die Ebenen sind voll sichtbar. 100 = keine Vignette. */
+  --material-card-fade-end: 100; /** Vignette: ab hier (in % des Radius) deckt die Grundfarbe (base) die Ebenen ganz ab. Zwischen start und end läuft sie weich aus. */
+  --material-card-grid-color: rgba(0, 0, 0, 0); /** Linienfarbe des Gitters, das beim Überfahren mit der Maus unter dem Cursor erscheint (Zelle = dots.spacing). Transparent = kein Gitter. Läuft über src/scripts/material.js, aus bei Touch und prefers-reduced-motion. */
   --color-text-default: var(--color-neutral-dark-900); /** Standard-Textfarbe / Ink. Hell-Modus. */
   --color-text-muted: var(--color-neutral-dark-500); /** Gedämpfter Text (Slate). Hell-Modus. */
   --color-text-inverse: var(--color-neutral-light-0); /** Text auf gekippter Fläche (weiss). */
@@ -297,6 +319,7 @@
   --motion-duration-fast: var(--duration-150); /** Für größere Elemente, die verschwinden, z. B. Dialog. */
   --motion-duration-moderate: var(--duration-200); /** Fokus, Disabled. */
   --motion-duration-slow: var(--duration-300); /** Elemente, die erscheinen oder verschwinden, z. B. der Spinner im Ladezustand. */
+  --material-grid-fade: var(--duration-800); /** Wie lange eine aufleuchtende Nachbarzelle des Hover-Gitters zum Verblassen braucht. */
   --color-text-accent1: var(--color-text-default); /** Text auf Akzentflächen (Flag, aktive Navigation, Avatar highlight): Ink wie text.default (entschieden 2026-12-11). Gelb trägt keine farbige Schrift. */
   --color-text-accent2-on-variant: var(--color-text-accent2); /** accent2 (Links) auf bg.variant. Standard = text.accent2; bei getöntem bg.variant dunklere Stufe setzen (>=4.5:1). */
   --color-selected-border: var(--color-action-primary-border); /** Ink-Rand um die gelbe Auswahl, wie beim Primary-Button. */
@@ -315,5 +338,8 @@
   --space-inset-card-block: var(--space-inset-sm); /** Card oben/unten 12 px, seitlich 8 px (Lisa in Figma, 2026-12-09). */
   --space-inset-toast-end: var(--space-inset-sm); /** Toast rechts 12 px (Lisa in Figma, 2026-12-09). */
   --space-inset-chip: var(--space-inset-sm); /** Filter-Chip links und rechts 12 px (Lisa in Figma, 2026-12-09). */
+  --material-background-base: var(--color-bg-default); /** Grundfarbe der Hintergrundfläche (Standard bg.default). Darauf liegen die Ebenen, in sie läuft die Vignette aus. Liegt der Hintergrund auf bg.variant, dort überschreiben. */
+  --material-container-base: var(--color-surface-variant); /** Grundfarbe des Containers (Standard surface.variant). Darauf liegen die Ebenen, in sie läuft die Vignette aus. */
+  --material-card-base: var(--color-surface-default); /** Grundfarbe der Card (Standard surface.default, wie die Card selbst). Darauf liegen die Ebenen, in sie läuft die Vignette aus. */
   --color-text-accent1-on-variant: var(--color-text-accent1); /** accent1 als Text auf bg.variant. Standard = text.accent1; eine Brand setzt eine dunklere Stufe, wenn ihr bg.variant getönt ist und sonst 4.5:1 nicht reicht. */
 }
