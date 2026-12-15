@@ -1,0 +1,172 @@
+{
+  "tool": "audit-rules",
+  "coreVersion": "1.21.0",
+  "date": "2026-12-15T07:28:54.692Z",
+  "results": [
+    {
+      "summary": {
+        "file": "index.html",
+        "checklist": "audits/regeln/index.md",
+        "C": {
+          "error": 1,
+          "warning": 8,
+          "hint": 0
+        },
+        "rejected": 0,
+        "notCheckable": 38
+      },
+      "findings": [
+        {
+          "rule": "toggle.do.2",
+          "quote": "Toggle in Formularen mit „Speichern“-Button",
+          "severity": "error",
+          "ref": "#24",
+          "element": "<label class=\"toggle\"> „Erinnerung per Mail“",
+          "message": "Der Toggle steht im Formular #16 mit dem Absenden-Button #25 und gilt damit erst mit dem Absenden; dafür ist eine Checkbox vorgesehen.",
+          "area": "C",
+          "source": "docs/components/toggle.md:92",
+          "ruleText": "❌ **Don't:** Toggle in Formularen mit „Speichern“-Button",
+          "title": "toggle · Do / Don't"
+        },
+        {
+          "rule": "alert.a11y.1",
+          "quote": "`role=\"alert\"` nur bei `isLive`, sonst keine Rolle.",
+          "severity": "warning",
+          "ref": "#33",
+          "element": "<div class=\"alert alert--danger\" role=\"alert\">",
+          "message": "Der Alert steht schon beim Laden im Markup, trägt aber role=\"alert\", obwohl ein beim Laden vorhandener Hinweis ohne isLive keine Rolle bekommt.",
+          "area": "C",
+          "source": "docs/components/alert.md:72",
+          "ruleText": "`role=\"alert\"` nur bei `isLive`, sonst keine Rolle.",
+          "title": "alert · Barrierefreiheit"
+        },
+        {
+          "rule": "alert.nicht.1",
+          "quote": "Fehler in einem einzelnen Feld",
+          "severity": "warning",
+          "ref": "#33",
+          "element": "<div class=\"alert alert--danger\" role=\"alert\"> „Fehler beim Senden“ / „Bitte prüfe die E-Mail-Adresse.“",
+          "message": "Der Alert meldet einen Fehler, der nur das E-Mail-Feld #22 betrifft; dieser gehört als Fehlermeldung an das Feld.",
+          "area": "C",
+          "source": "docs/components/alert.md:31",
+          "ruleText": "Situation: Fehler in einem einzelnen Feld · Stattdessen: Fehlermeldung am Feld (Form Field)",
+          "title": "alert · Wann nicht verwenden"
+        },
+        {
+          "rule": "form-field.text.3",
+          "quote": "nur als Beispiel, nie statt Label oder Hilfetext",
+          "severity": "warning",
+          "ref": "#22",
+          "element": "<input class=\"form-field__input\" id=\"e\" placeholder=\"name@firma.de\">",
+          "message": "Der Format-Hinweis steht nur im Platzhalter, ein Hilfetext fehlt im Feld.",
+          "area": "C",
+          "source": "docs/components/form-field.md:99",
+          "ruleText": "**Platzhalter:** nur als Beispiel, nie statt Label oder Hilfetext",
+          "title": "form-field · Inhalt & Microcopy"
+        },
+        {
+          "rule": "form-field.do.2",
+          "quote": "Einen Hilfetext für Format-Hinweise nutzen",
+          "severity": "warning",
+          "ref": "#20",
+          "element": "<div class=\"form-field\"> „E-Mail“",
+          "message": "Das E-Mail-Feld hat keinen Hilfetext für das Format, obwohl das Format erklärt werden soll.",
+          "area": "C",
+          "source": "docs/components/form-field.md:137",
+          "ruleText": "✅ **Do:** Einen Hilfetext für Format-Hinweise nutzen, z. B. „name@beispiel.de“.",
+          "title": "form-field · Do / Don't"
+        },
+        {
+          "rule": "form-field.a11y.1",
+          "quote": "natives `<input>` mit passendem `type`",
+          "severity": "warning",
+          "ref": "#22",
+          "element": "<input class=\"form-field__input\" id=\"e\" placeholder=\"name@firma.de\">",
+          "message": "Im Auszug fehlen bei den Feldern #19 und #22 type (z. B. email) und autocomplete.",
+          "area": "C",
+          "source": "docs/components/form-field.md:104",
+          "ruleText": "**Semantik:** natives `<input>` mit passendem `type` (`email`, `tel`, `text` …) und `autocomplete`, damit Browser und Passwortmanager ausfüllen können",
+          "title": "form-field · Barrierefreiheit"
+        },
+        {
+          "rule": "form-field.raster.1",
+          "quote": "Mehrere Felder stehen in einem Raster aus sechs Spalten",
+          "severity": "warning",
+          "ref": "#16",
+          "element": "<form class=\"stack\">",
+          "message": "Das Formular mit mehreren Feldern nutzt .stack statt des Formular-Rasters .form-grid.",
+          "area": "C",
+          "source": "docs/components/form-field.md:84",
+          "ruleText": "Mehrere Felder stehen in einem Raster aus sechs Spalten (`.form-grid`, Abstand `space.gap.fields`, höchstens `size.field.max` breit). Jedes Feld ist so breit, wie sein Inhalt es braucht:",
+          "title": "form-field · Formular-Raster"
+        },
+        {
+          "rule": "button.wahl.2",
+          "quote": "führt woanders hin: andere Seite, andere URL, Anker",
+          "severity": "warning",
+          "ref": "#12",
+          "element": "<button class=\"button button--secondary button--m\"> „Mehr erfahren“",
+          "message": "„Mehr erfahren“ führt dem Text nach zu weiteren Inhalten und wäre dann ein Link bzw. Link Button statt <button>.",
+          "area": "C",
+          "source": "docs/components/button.md:39",
+          "ruleText": "**Link** · Wofür: führt woanders hin: andere Seite, andere URL, Anker · Element: `<a href>` im Text · Beispiel: „mehr zu den Beiträgen“",
+          "title": "button · Button, Link oder Link Button?"
+        },
+        {
+          "rule": "card.a11y.2",
+          "quote": "Die Überschrift im Header passt in die Gliederung der Seite",
+          "severity": "warning",
+          "ref": "#30",
+          "element": "<h3 class=\"card__title\"> „Topologic“",
+          "message": "Auf die H1 folgt im Auszug keine H2, die Card-Überschrift springt direkt auf H3.",
+          "area": "C",
+          "source": "docs/components/card.md:87",
+          "ruleText": "Die Überschrift im Header passt in die Gliederung der Seite (`headingLevel`).",
+          "title": "card · Barrierefreiheit"
+        }
+      ],
+      "rejected": [],
+      "notCheckable": [
+        "global.1",
+        "global.2",
+        "global.3",
+        "global.4",
+        "global.5",
+        "global.6",
+        "global.7",
+        "global.8",
+        "global.9",
+        "global.10",
+        "global.11",
+        "alert.a11y.2",
+        "button.a11y.1",
+        "button.a11y.2",
+        "button.a11y.3",
+        "button.do.5",
+        "button.do.8",
+        "card.a11y.3",
+        "card.do.4",
+        "checkbox.a11y.1",
+        "checkbox.a11y.2",
+        "checkbox.a11y.3",
+        "checkbox.do.3",
+        "chip.a11y.2",
+        "chip.a11y.3",
+        "chip.do.1",
+        "chip.do.2",
+        "form-field.a11y.3",
+        "form-field.a11y.4",
+        "form-field.a11y.5",
+        "form-field.text.4",
+        "form-field.do.3",
+        "form-field.do.5",
+        "form-field.do.6",
+        "form-field.raster.6",
+        "header.a11y.2",
+        "toggle.a11y.1",
+        "toggle.a11y.2"
+      ],
+      "unknownNotCheckable": []
+    }
+  ]
+}
