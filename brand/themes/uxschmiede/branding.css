@@ -196,8 +196,8 @@
   --z-index-overlay: 400; /** Mobil-Overlay der Navigation und modale Ebenen, über allem. */
   --offset-icon-text: 2px; /** Optischer Versatz: Icon top-align mit der ersten Textzeile (line-height-Ausgleich). */
   --offset-focus: 2px; /** Abstand des Fokusrings zum Element. */
-  --elevation-s: 0px 0px 4px 0px #00000018; /** Gleichmäßiger Halo (Licht von oben), für Teile von Controls (Toggle-Knopf). Content-Flächen wie Cards haben keine Elevation. Dark Mode: Schatten tragen schlecht. */
-  --elevation-m: 0px 4px 8px 0px #00000026; /** Elevation mittel, für schwebende Ebenen. Content-Flächen wie Cards haben keine Elevation. */
+  --elevation-s: 0px 0px 4px 0px #00000018; /** Gleichmäßiger Halo (Licht von oben), für Teile von Controls (Toggle-Knopf) und Cards. Andere Content-Flächen haben keine Elevation. Dark Mode: Schatten tragen schlecht. */
+  --elevation-m: 0px 4px 8px 0px #00000026; /** Elevation mittel, für schwebende Ebenen und Cards (z. B. beim Hover). Andere Content-Flächen haben keine Elevation. */
   --elevation-l: 0px 8px 24px 0px #0000002e; /** Elevation gross. Modals, Flyouts. */
   --duration-100: 100ms; /** Primitive Dauer. In Components nur über motion.duration.* */
   --duration-150: 150ms; /** Primitive Dauer. In Components nur über motion.duration.* */
@@ -301,6 +301,7 @@
   --space-layout-l: var(--space-900); /** Sektionsabstand gross. */
   --space-layout-gutter: var(--space-500); /** Horizontaler Seitenrand (links/rechts), z. B. Header-Padding. */
   --size-button-s: var(--size-control-m); /** Button-Höhe S = Standard. Immer gleich hoch wie alle Controls (size.control.m), damit beides in einer Reihe kombinierbar ist. */
+  --size-target: var(--size-control-m); /** Mindesthöhe der Trefferfläche jedes Controls (application.md, Mindesthöhe und Trefferfläche). Controls, die sichtbar kleiner sind (Checkbox, Radio, Toggle, Chip, Schließen im Toast, Carousel-Punkte), bekommen eine unsichtbare Fläche per ::after, die nach oben und unten auf diese Höhe reicht. Sichtbar ändert sich nichts. */
   --text-style-heroshot: clamp(var(--font-size-500), 3.2vw, 3rem)/1.1 var(--font-family-heading); /** Nur für die H1 im Hero. Fluid zwischen fontSize.500 (24px) und 48px über die Viewport-Breite. Gewicht separat. */
   --text-style-headline-s: var(--font-size-400)/1.3 var(--font-family-heading); /** Headline klein. Heading-Familie, 18px. */
   --text-style-headline-m: var(--font-size-500)/1.3 var(--font-family-heading); /** Headline mittel. Heading-Familie, 24px. */
