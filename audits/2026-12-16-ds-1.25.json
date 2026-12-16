@@ -1,0 +1,831 @@
+{
+  "tool": "audit-ui",
+  "render": true,
+  "css": {
+    "error": 0,
+    "warning": 0,
+    "hint": 0
+  },
+  "coreVersion": "1.25.0",
+  "date": "2026-12-16T16:01:51.221Z",
+  "rules": {
+    "A1-nachbau-interaktiv": {
+      "area": "A",
+      "severity": "error",
+      "title": "Interaktives Element ohne DS-Component",
+      "source": "CLAUDE.md, Eiserne Regel 3"
+    },
+    "A2-nachbau-flaeche": {
+      "area": "A",
+      "severity": "warning",
+      "title": "Eigene Fläche, vermutlich nachgebaute Component (Card, Panel …)",
+      "source": "CLAUDE.md, Eiserne Regel 3"
+    },
+    "A3-eigener-textstil": {
+      "area": "A",
+      "severity": "hint",
+      "title": "Eigener Textstil statt textStyle-Rolle",
+      "source": "application.md, Globale Regel 6"
+    },
+    "A4-unbekannte-ds-klasse": {
+      "area": "A",
+      "severity": "error",
+      "title": "Klasse sieht aus wie DS, gibt es aber nicht",
+      "source": "contracts/components/*/css.yaml"
+    },
+    "A5-standard-klasse": {
+      "area": "A",
+      "severity": "hint",
+      "title": "Klasse für den Standardwert, nicht nötig",
+      "source": "contracts/components/*/css.yaml"
+    },
+    "A6-modifier-ohne-block": {
+      "area": "A",
+      "severity": "error",
+      "title": "Modifier ohne Block-Klasse",
+      "source": "contracts/platforms/css.yaml (BEM)"
+    },
+    "A7-element-ausserhalb": {
+      "area": "A",
+      "severity": "warning",
+      "title": "Element-Klasse außerhalb ihres Blocks",
+      "source": "contracts/platforms/css.yaml (BEM)"
+    },
+    "B1-primitive": {
+      "area": "B",
+      "severity": "error",
+      "title": "Primitive-Token statt Semantic-Token",
+      "source": "application.md, Globale Regel 1"
+    },
+    "B2-farbe-literal": {
+      "area": "B",
+      "severity": "error",
+      "title": "Hartkodierte Farbe",
+      "source": "application.md, Globale Regel 4"
+    },
+    "B3-abstand-literal": {
+      "area": "B",
+      "severity": "error",
+      "title": "Hartkodierter Abstand",
+      "source": "application.md, Globale Regel 4"
+    },
+    "B4-radius-literal": {
+      "area": "B",
+      "severity": "error",
+      "title": "Hartkodierter Radius",
+      "source": "application.md, Globale Regel 4"
+    },
+    "B5-groesse-literal": {
+      "area": "B",
+      "severity": "warning",
+      "title": "Hartkodierte Größe oder Breite",
+      "source": "application.md, Globale Regel 4"
+    },
+    "B6-typo-literal": {
+      "area": "B",
+      "severity": "error",
+      "title": "Hartkodierte Schriftgröße, -gewicht oder Zeilenhöhe",
+      "source": "application.md, Globale Regel 6"
+    },
+    "B7-bewegung-literal": {
+      "area": "B",
+      "severity": "error",
+      "title": "Hartkodierte Dauer",
+      "source": "Y-Statement „Motion-, Rahmen- und Fokus-Tokens“"
+    },
+    "B8-linie-literal": {
+      "area": "B",
+      "severity": "hint",
+      "title": "Linienstärke ohne borderWidth-Token",
+      "source": "Y-Statement „Motion-, Rahmen- und Fokus-Tokens“"
+    },
+    "B9-unbekannter-token": {
+      "area": "B",
+      "severity": "error",
+      "title": "Token gibt es nicht",
+      "source": "tokens.json"
+    },
+    "B10-elevation-content": {
+      "area": "B",
+      "severity": "warning",
+      "title": "Schatten auf Content-Fläche (Cards ausgenommen)",
+      "source": "application.md, Globale Regel 10"
+    },
+    "B11-coral": {
+      "area": "B",
+      "severity": "warning",
+      "title": "Coral außerhalb von Primary-Aktion und Navigation",
+      "source": "application.md, Globale Regel 2"
+    },
+    "B12-mehrere-primary": {
+      "area": "B",
+      "severity": "warning",
+      "title": "Mehr als ein Primary-Button in einer Section",
+      "source": "application.md, Globale Regel 2"
+    },
+    "B13-link-oder-button": {
+      "area": "B",
+      "severity": "error",
+      "title": "Button und Link verwechselt",
+      "source": "Y-Statements „Link Button als eigene Component“, „Leitfaden Button, Link, Link Button“"
+    },
+    "B14-ohne-label": {
+      "area": "B",
+      "severity": "error",
+      "title": "Eingabefeld ohne Label",
+      "source": "CLAUDE.md, Eiserne Regel 4 (ARIA)"
+    },
+    "B15-bild-ohne-alt": {
+      "area": "B",
+      "severity": "error",
+      "title": "Bild ohne alt",
+      "source": "CLAUDE.md, Eiserne Regel 4 (ARIA)"
+    },
+    "B16-pflichtfeld": {
+      "area": "B",
+      "severity": "warning",
+      "title": "Pflichtfeld ohne * oder ohne Legende",
+      "source": "Y-Statement „Pflichtfelder mit * und Legende“"
+    },
+    "B17-formular-raster": {
+      "area": "B",
+      "severity": "warning",
+      "title": "Formularfelder außerhalb von .form-grid",
+      "source": "Y-Statement „Formular-Raster statt Mindestbreite“"
+    },
+    "B18-ausgeblendet": {
+      "area": "B",
+      "severity": "hint",
+      "title": "Interaktives Element ausgeblendet statt deaktiviert",
+      "source": "application.md, Globale Regel 9"
+    },
+    "B19-extern": {
+      "area": "B",
+      "severity": "warning",
+      "title": "Externe Ressource (CDN)",
+      "source": "Brand-CLAUDE.md „Schriften selbst hosten, keine externen CDNs“"
+    },
+    "B20-inline-stil": {
+      "area": "B",
+      "severity": "hint",
+      "title": "Inline-Stil",
+      "source": "CLAUDE.md, Eiserne Regel 3"
+    },
+    "B26-dialog-beim-laden": {
+      "area": "B",
+      "severity": "error",
+      "title": "Dialog beim Laden geöffnet",
+      "source": "docs/components/dialog.md, Do / Don't („einen Dialog ohne Auslöser beim Laden öffnen“)"
+    },
+    "B21-textkontrast": {
+      "area": "B",
+      "severity": "error",
+      "render": true,
+      "title": "Text unter 4.5:1",
+      "source": "Y-Statement „Text immer mindestens 4.5:1“"
+    },
+    "B22-grenzkontrast": {
+      "area": "B",
+      "severity": "error",
+      "render": true,
+      "title": "Grenze eines Controls unter 3:1",
+      "source": "CLAUDE.md, Methode Kontrast (3:1 für Nicht-Text)"
+    },
+    "B23-trefferflaeche": {
+      "area": "B",
+      "severity": "error",
+      "render": true,
+      "title": "Trefferfläche unter 40 px Höhe",
+      "source": "application.md, Mindesthöhe und Trefferfläche"
+    },
+    "B24-schrift-klein": {
+      "area": "B",
+      "severity": "error",
+      "render": true,
+      "title": "Schrift unter 11 px",
+      "source": "Y-Statement „Label 11 px, Mindesthöhe 40 px“"
+    },
+    "B25-fokus-unsichtbar": {
+      "area": "B",
+      "severity": "error",
+      "render": true,
+      "title": "Fokus per Tastatur nicht sichtbar",
+      "source": "CLAUDE.md, Eiserne Regel 4"
+    },
+    "B27-hoverkontrast": {
+      "area": "B",
+      "severity": "error",
+      "render": true,
+      "title": "Text beim Hover unter 4.5:1",
+      "source": "Y-Statement „Text immer mindestens 4.5:1“ (gilt in jedem Zustand)"
+    }
+  },
+  "results": [
+    {
+      "summary": {
+        "file": "index.html",
+        "brand": "brand/themes/uxschmiede",
+        "dsCoverage": 69.2,
+        "dsComponents": 18,
+        "ownComponents": 8,
+        "rawInteractive": 0,
+        "ownTextStyles": 4,
+        "layoutHelpers": [
+          "grid",
+          "page",
+          "row",
+          "section",
+          "swatches"
+        ],
+        "inlineStyles": 10,
+        "ignored": {
+          "elements": 0,
+          "cssRules": 0
+        },
+        "blocksUsed": {
+          "button": 4,
+          "chip": 3,
+          "form-field": 2,
+          "checkbox": 2,
+          "site-header": 1,
+          "link-button": 1,
+          "form-grid": 1,
+          "toggle": 1,
+          "chip-group": 1,
+          "card": 1,
+          "alert": 1
+        },
+        "A": {
+          "error": 0,
+          "warning": 8,
+          "hint": 6
+        },
+        "B": {
+          "error": 25,
+          "warning": 3,
+          "hint": 10
+        },
+        "cssFiles": [],
+        "css": {
+          "error": 0,
+          "warning": 0,
+          "hint": 0
+        },
+        "render": {
+          "viewport": "1280x800",
+          "schemes": [
+            "light"
+          ],
+          "textChecked": 43,
+          "notCheckable": 1,
+          "focusChecked": 19,
+          "hoverChecked": 19,
+          "blockedHosts": []
+        }
+      },
+      "findings": [
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "font-family: --font-family-body → font: var(--text-style-body-s) o. ä.",
+          "file": "index.html",
+          "line": 25,
+          "selector": "body"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "font-size: --font-size-300 → font: var(--text-style-title-m) o. ä.",
+          "file": "index.html",
+          "line": 26,
+          "selector": "body"
+        },
+        {
+          "rule": "B6-typo-literal",
+          "area": "B",
+          "severity": "error",
+          "title": "Hartkodierte Schriftgröße, -gewicht oder Zeilenhöhe",
+          "source": "application.md, Globale Regel 6",
+          "message": "line-height: 1.5 → kommt mit textStyle.*",
+          "file": "index.html",
+          "line": 27,
+          "selector": "body"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "font-family: --font-family-caption → font: var(--text-style-caption-subline) o. ä.",
+          "file": "index.html",
+          "line": 33,
+          "selector": ".caption"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "font-size: --font-size-400 → font: var(--text-style-headline-s) o. ä.",
+          "file": "index.html",
+          "line": 34,
+          "selector": ".caption"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "font-family: --font-family-heading → font: var(--text-style-heroshot) o. ä.",
+          "file": "index.html",
+          "line": 40,
+          "selector": "h1, h2"
+        },
+        {
+          "rule": "B6-typo-literal",
+          "area": "B",
+          "severity": "error",
+          "title": "Hartkodierte Schriftgröße, -gewicht oder Zeilenhöhe",
+          "source": "application.md, Globale Regel 6",
+          "message": "line-height: 1.15 → kommt mit textStyle.*",
+          "file": "index.html",
+          "line": 40,
+          "selector": "h1, h2"
+        },
+        {
+          "rule": "B9-unbekannter-token",
+          "area": "B",
+          "severity": "error",
+          "title": "Token gibt es nicht",
+          "source": "tokens.json",
+          "message": "font-size: --font-size-700 ist weder im Core noch in der Brand definiert",
+          "file": "index.html",
+          "line": 41,
+          "selector": "h1"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "font-size: --font-size-600 → font: var(--text-style-headline-l) o. ä.",
+          "file": "index.html",
+          "line": 41,
+          "selector": "h1"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "font-size: --font-size-500 → font: var(--text-style-headline-m) o. ä.",
+          "file": "index.html",
+          "line": 42,
+          "selector": "h2"
+        },
+        {
+          "rule": "B5-groesse-literal",
+          "area": "B",
+          "severity": "warning",
+          "title": "Hartkodierte Größe oder Breite",
+          "source": "application.md, Globale Regel 4",
+          "message": "max-width: 40rem",
+          "file": "index.html",
+          "line": 43,
+          "selector": ".lead"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "font-size: --font-size-400 → font: var(--text-style-headline-s) o. ä.",
+          "file": "index.html",
+          "line": 43,
+          "selector": ".lead"
+        },
+        {
+          "rule": "B5-groesse-literal",
+          "area": "B",
+          "severity": "warning",
+          "title": "Hartkodierte Größe oder Breite",
+          "source": "application.md, Globale Regel 4",
+          "message": "grid-template-columns: 16rem (Rastermaß, ggf. width.* oder size.*)",
+          "file": "index.html",
+          "line": 45,
+          "selector": ".grid"
+        },
+        {
+          "rule": "B5-groesse-literal",
+          "area": "B",
+          "severity": "warning",
+          "title": "Hartkodierte Größe oder Breite",
+          "source": "application.md, Globale Regel 4",
+          "message": "grid-template-columns: 9rem (Rastermaß, ggf. width.* oder size.*)",
+          "file": "index.html",
+          "line": 46,
+          "selector": ".swatches"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "padding: --space-100 → stattdessen z. B. --space-inset-xs, --space-gap-s",
+          "file": "index.html",
+          "line": 50,
+          "selector": ".swatch__label"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "padding: --space-200 → stattdessen z. B. --space-inset-s, --space-gap-control",
+          "file": "index.html",
+          "line": 50,
+          "selector": ".swatch__label"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "background: --color-neutral-dark-500 → stattdessen z. B. --color-text-muted, --color-unselected-hover, --color-logo-secondary",
+          "file": "index.html",
+          "line": 51,
+          "selector": ".swatch__label"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "font-family: --font-family-caption → font: var(--text-style-caption-subline) o. ä.",
+          "file": "index.html",
+          "line": 53,
+          "selector": ".swatch__label"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "font-size: --font-size-200 → font: var(--text-style-title-s) o. ä.",
+          "file": "index.html",
+          "line": 53,
+          "selector": ".swatch__label"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "margin-top: --space-100 → stattdessen z. B. --space-inset-xs, --space-gap-s",
+          "file": "index.html",
+          "line": 55,
+          "selector": ".swatch__name"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "font-size: --font-size-200 → font: var(--text-style-title-s) o. ä.",
+          "file": "index.html",
+          "line": 55,
+          "selector": ".swatch__name"
+        },
+        {
+          "rule": "A3-eigener-textstil",
+          "area": "A",
+          "severity": "hint",
+          "title": "Eigener Textstil statt textStyle-Rolle",
+          "source": "application.md, Globale Regel 6",
+          "message": ".lead",
+          "line": 78,
+          "element": "<p class=\"lead\">"
+        },
+        {
+          "rule": "A3-eigener-textstil",
+          "area": "A",
+          "severity": "hint",
+          "title": "Eigener Textstil statt textStyle-Rolle",
+          "source": "application.md, Globale Regel 6",
+          "message": ".caption",
+          "line": 86,
+          "element": "<h2 class=\"caption\">"
+        },
+        {
+          "rule": "A2-nachbau-flaeche",
+          "area": "A",
+          "severity": "warning",
+          "title": "Eigene Fläche, vermutlich nachgebaute Component (Card, Panel …)",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": ".swatch gestaltet Hintergrund, Rahmen oder Radius selbst",
+          "line": 88,
+          "element": "<div class=\"swatch\">"
+        },
+        {
+          "rule": "B20-inline-stil",
+          "area": "B",
+          "severity": "hint",
+          "title": "Inline-Stil",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": "style=\"background:var(--color-neutral-light-0)\"",
+          "line": 88,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "background: --color-neutral-light-0 → stattdessen z. B. --color-text-inverse, --color-text-on-fill, --color-text-on-image",
+          "line": 88,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "A2-nachbau-flaeche",
+          "area": "A",
+          "severity": "warning",
+          "title": "Eigene Fläche, vermutlich nachgebaute Component (Card, Panel …)",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": ".swatch gestaltet Hintergrund, Rahmen oder Radius selbst",
+          "line": 89,
+          "element": "<div class=\"swatch\">"
+        },
+        {
+          "rule": "B20-inline-stil",
+          "area": "B",
+          "severity": "hint",
+          "title": "Inline-Stil",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": "style=\"background:var(--color-neutral-light-50)\"",
+          "line": 89,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "background: --color-neutral-light-50 → stattdessen z. B. --color-bg-variant, --color-surface-variant",
+          "line": 89,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "A2-nachbau-flaeche",
+          "area": "A",
+          "severity": "warning",
+          "title": "Eigene Fläche, vermutlich nachgebaute Component (Card, Panel …)",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": ".swatch gestaltet Hintergrund, Rahmen oder Radius selbst",
+          "line": 90,
+          "element": "<div class=\"swatch\">"
+        },
+        {
+          "rule": "B20-inline-stil",
+          "area": "B",
+          "severity": "hint",
+          "title": "Inline-Stil",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": "style=\"background:var(--color-neutral-light-100)\"",
+          "line": 90,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "background: --color-neutral-light-100 → stattdessen z. B. --color-bg-default",
+          "line": 90,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "A2-nachbau-flaeche",
+          "area": "A",
+          "severity": "warning",
+          "title": "Eigene Fläche, vermutlich nachgebaute Component (Card, Panel …)",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": ".swatch gestaltet Hintergrund, Rahmen oder Radius selbst",
+          "line": 91,
+          "element": "<div class=\"swatch\">"
+        },
+        {
+          "rule": "B20-inline-stil",
+          "area": "B",
+          "severity": "hint",
+          "title": "Inline-Stil",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": "style=\"background:var(--color-accent1-50)\"",
+          "line": 91,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "background: --color-accent1-50 → stattdessen z. B. --color-fill-accent1-subtle",
+          "line": 91,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "A2-nachbau-flaeche",
+          "area": "A",
+          "severity": "warning",
+          "title": "Eigene Fläche, vermutlich nachgebaute Component (Card, Panel …)",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": ".swatch gestaltet Hintergrund, Rahmen oder Radius selbst",
+          "line": 92,
+          "element": "<div class=\"swatch\">"
+        },
+        {
+          "rule": "B20-inline-stil",
+          "area": "B",
+          "severity": "hint",
+          "title": "Inline-Stil",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": "style=\"background:var(--color-neutral-light-500)\"",
+          "line": 92,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "background: --color-neutral-light-500",
+          "line": 92,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "A2-nachbau-flaeche",
+          "area": "A",
+          "severity": "warning",
+          "title": "Eigene Fläche, vermutlich nachgebaute Component (Card, Panel …)",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": ".swatch gestaltet Hintergrund, Rahmen oder Radius selbst",
+          "line": 93,
+          "element": "<div class=\"swatch\">"
+        },
+        {
+          "rule": "B20-inline-stil",
+          "area": "B",
+          "severity": "hint",
+          "title": "Inline-Stil",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": "style=\"background:var(--color-neutral-dark-500)\"",
+          "line": 93,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "background: --color-neutral-dark-500 → stattdessen z. B. --color-text-muted, --color-unselected-hover, --color-logo-secondary",
+          "line": 93,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "A2-nachbau-flaeche",
+          "area": "A",
+          "severity": "warning",
+          "title": "Eigene Fläche, vermutlich nachgebaute Component (Card, Panel …)",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": ".swatch gestaltet Hintergrund, Rahmen oder Radius selbst",
+          "line": 94,
+          "element": "<div class=\"swatch\">"
+        },
+        {
+          "rule": "B20-inline-stil",
+          "area": "B",
+          "severity": "hint",
+          "title": "Inline-Stil",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": "style=\"background:var(--color-neutral-dark-900)\"",
+          "line": 94,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "B1-primitive",
+          "area": "B",
+          "severity": "error",
+          "title": "Primitive-Token statt Semantic-Token",
+          "source": "application.md, Globale Regel 1",
+          "message": "background: --color-neutral-dark-900 → stattdessen z. B. --color-text-default, --color-bg-inverse",
+          "line": 94,
+          "element": "<div class=\"swatch__color\">"
+        },
+        {
+          "rule": "A2-nachbau-flaeche",
+          "area": "A",
+          "severity": "warning",
+          "title": "Eigene Fläche, vermutlich nachgebaute Component (Card, Panel …)",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": ".panel gestaltet Hintergrund, Rahmen oder Radius selbst",
+          "line": 99,
+          "element": "<div class=\"panel\">"
+        },
+        {
+          "rule": "A3-eigener-textstil",
+          "area": "A",
+          "severity": "hint",
+          "title": "Eigener Textstil statt textStyle-Rolle",
+          "source": "application.md, Globale Regel 6",
+          "message": ".caption",
+          "line": 100,
+          "element": "<h2 class=\"caption\">"
+        },
+        {
+          "rule": "A3-eigener-textstil",
+          "area": "A",
+          "severity": "hint",
+          "title": "Eigener Textstil statt textStyle-Rolle",
+          "source": "application.md, Globale Regel 6",
+          "message": ".caption",
+          "line": 125,
+          "element": "<h2 class=\"caption\">"
+        },
+        {
+          "rule": "B20-inline-stil",
+          "area": "B",
+          "severity": "hint",
+          "title": "Inline-Stil",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": "style=\"margin-bottom: var(--space-gap-xl)\"",
+          "line": 126,
+          "element": "<label class=\"toggle\">"
+        },
+        {
+          "rule": "B20-inline-stil",
+          "area": "B",
+          "severity": "hint",
+          "title": "Inline-Stil",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": "style=\"margin-bottom: var(--space-gap-xl)\"",
+          "line": 131,
+          "element": "<div class=\"chip-group\">"
+        },
+        {
+          "rule": "A5-standard-klasse",
+          "area": "A",
+          "severity": "hint",
+          "title": "Klasse für den Standardwert, nicht nötig",
+          "source": "contracts/components/*/css.yaml",
+          "message": ".button--secondary: „secondary“ ist der Standard von emphasis und braucht keine Klasse",
+          "line": 139,
+          "element": "<button class=\"button button--secondary button--s\">"
+        },
+        {
+          "rule": "A5-standard-klasse",
+          "area": "A",
+          "severity": "hint",
+          "title": "Klasse für den Standardwert, nicht nötig",
+          "source": "contracts/components/*/css.yaml",
+          "message": ".button--s: „s“ ist der Standard von size und braucht keine Klasse",
+          "line": 139,
+          "element": "<button class=\"button button--secondary button--s\">"
+        },
+        {
+          "rule": "B20-inline-stil",
+          "area": "B",
+          "severity": "hint",
+          "title": "Inline-Stil",
+          "source": "CLAUDE.md, Eiserne Regel 3",
+          "message": "style=\"margin-top: var(--space-gap-xl)\"",
+          "line": 141,
+          "element": "<div class=\"alert alert--danger\">"
+        }
+      ]
+    }
+  ]
+}

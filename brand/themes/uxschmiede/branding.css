@@ -175,6 +175,8 @@
   --weight-bold: 700; /** Gewicht-Achse. */
   --letter-spacing-caption: -0.01em; /** Leicht engeres Tracking für Captions in Gemischtschreibung (mit weight.medium). Wirkt kompakter, ohne Condensed-Schnitt. Nicht für Versalien. */
   --letter-spacing-caps: 0.08em; /** Tracking für Versalien-Text (Eyebrows, Section-Labels mit text-transform: uppercase). */
+  --letter-spacing-action: 0em; /** Sperrung der Beschriftung von Button und Link Button. Standard 0em. Brands mit Versalien-Buttons setzen hier den Wert von letterSpacing.caps (zusammen mit textTransform.action = uppercase). */
+  --text-transform-action: none; /** Schreibweise der Beschriftung von Button und Link Button. none = wie im Text geschrieben. Eine Brand mit Versalien-Buttons setzt uppercase und letterSpacing.action. Gilt für alle Buttons der Brand, nicht pro Button. Wird in Figma übersprungen. */
   --font-family-heading: 'DM Sans', system-ui, sans-serif; /** Display/Heading-Familie: Kadwa (Serif), in Überschriften immer weight.bold (700). */
   --font-family-body: 'DM Sans', system-ui, sans-serif; /** Lauftext-Familie. */
   --font-family-caption: 'Inria Sans', system-ui, sans-serif; /** Captions, Subheadlines in Versalien. */
@@ -199,6 +201,7 @@
   --elevation-s: 0px 0px 4px 0px #00000018; /** Gleichmäßiger Halo (Licht von oben), für Teile von Controls (Toggle-Knopf) und Cards. Andere Content-Flächen haben keine Elevation. Dark Mode: Schatten tragen schlecht. */
   --elevation-m: 0px 4px 8px 0px #00000026; /** Elevation mittel, für schwebende Ebenen und Cards (z. B. beim Hover). Andere Content-Flächen haben keine Elevation. */
   --elevation-l: 0px 8px 24px 0px #0000002e; /** Elevation gross. Modals, Flyouts. */
+  --glow-action-primary-hover: none; /** Leuchten um Primary-Button und Primary-Link-Button beim Hover, zusätzlich zur dunkleren Fläche. Standard none (kein Leuchten). Eine Brand kann einen Schatten aus ihrer Akzentfarbe setzen, z. B. 0 0 20px 2px mit einer eigenen Glow-Farbe. Hebt keine Fläche an (keine Elevation), nur Rückmeldung beim Hover. Wird in Figma übersprungen. */
   --duration-100: 100ms; /** Primitive Dauer. In Components nur über motion.duration.* */
   --duration-150: 150ms; /** Primitive Dauer. In Components nur über motion.duration.* */
   --duration-200: 200ms; /** Primitive Dauer. In Components nur über motion.duration.* */
