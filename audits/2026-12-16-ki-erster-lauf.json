@@ -1,0 +1,58 @@
+{
+  "tool": "ai-tells",
+  "coreVersion": "1.25.0",
+  "catalog": "2026-12-16",
+  "date": "2026-12-16T14:56:34.298Z",
+  "results": [
+    {
+      "summary": {
+        "page": "index.html",
+        "area": "text",
+        "tells": 0,
+        "points": 0,
+        "level": "niedrig",
+        "findings": 0,
+        "deliberate": 0,
+        "rejected": 0,
+        "notCheckable": 2
+      },
+      "findings": [],
+      "deliberate": [],
+      "rejected": [],
+      "notCheckable": [
+        "text.uniform-rhythm",
+        "text.no-specifics"
+      ]
+    },
+    {
+      "summary": {
+        "page": "index.html",
+        "area": "ui",
+        "tells": 1,
+        "points": 3,
+        "level": "niedrig",
+        "findings": 1,
+        "deliberate": 0,
+        "rejected": 0,
+        "notCheckable": 0
+      },
+      "findings": [
+        {
+          "tell": "ui.eyebrow-labels",
+          "ref": "#9",
+          "evidence": "desktop-1 und mobil-1: Direkt über der H1 „Your Heading is here“ steht „YOUR SUBHEADING IS HERE“ in grauen, gesperrten Versalien. Die Zeile hat im Auszug keine eigene Nummer, #9 ist die H1 darunter.",
+          "message": "Eine kleine gesperrte Versalzeile über der Hauptüberschrift ist eines der bekanntesten KI-Muster im Seitenkopf.",
+          "fix": "Die Zeile über der H1 streichen oder ihren Inhalt als normalen Satz in gemischter Schreibung ohne Sperrung unter die H1 setzen.",
+          "name": "Kleines Label über jeder Überschrift",
+          "strength": "strong",
+          "status": "active",
+          "points": 3,
+          "at": "<h1> y 130, 1232×37 „Your Heading is here“"
+        }
+      ],
+      "deliberate": [],
+      "rejected": [],
+      "notCheckable": []
+    }
+  ]
+}
