@@ -1,0 +1,160 @@
+[
+  {
+    "page": "index.html",
+    "checklist": "audits/regeln/index.md",
+    "components": [
+      "alert",
+      "button",
+      "card",
+      "checkbox",
+      "chip",
+      "form-field",
+      "header",
+      "toggle"
+    ],
+    "rules": 119,
+    "outlineLines": 35,
+    "refs": [
+      {
+        "ref": "#1",
+        "line": 60
+      },
+      {
+        "ref": "#2",
+        "line": 63
+      },
+      {
+        "ref": "#3",
+        "line": 65
+      },
+      {
+        "ref": "#4",
+        "line": 66
+      },
+      {
+        "ref": "#5",
+        "line": 67
+      },
+      {
+        "ref": "#6",
+        "line": 68
+      },
+      {
+        "ref": "#7",
+        "line": 69
+      },
+      {
+        "ref": "#8",
+        "line": 74
+      },
+      {
+        "ref": "#9",
+        "line": 76
+      },
+      {
+        "ref": "#10",
+        "line": 77
+      },
+      {
+        "ref": "#11",
+        "line": 79
+      },
+      {
+        "ref": "#12",
+        "line": 80
+      },
+      {
+        "ref": "#13",
+        "line": 81
+      },
+      {
+        "ref": "#14",
+        "line": 84
+      },
+      {
+        "ref": "#15",
+        "line": 97
+      },
+      {
+        "ref": "#16",
+        "line": 100
+      },
+      {
+        "ref": "#17",
+        "line": 101
+      },
+      {
+        "ref": "#18",
+        "line": 102
+      },
+      {
+        "ref": "#19",
+        "line": 103
+      },
+      {
+        "ref": "#20",
+        "line": 105
+      },
+      {
+        "ref": "#21",
+        "line": 106
+      },
+      {
+        "ref": "#22",
+        "line": 107
+      },
+      {
+        "ref": "#23",
+        "line": 109
+      },
+      {
+        "ref": "#24",
+        "line": 114
+      },
+      {
+        "ref": "#25",
+        "line": 119
+      },
+      {
+        "ref": "#26",
+        "line": 125
+      },
+      {
+        "ref": "#27",
+        "line": 126
+      },
+      {
+        "ref": "#28",
+        "line": 127
+      },
+      {
+        "ref": "#29",
+        "line": 129
+      },
+      {
+        "ref": "#30",
+        "line": 130
+      },
+      {
+        "ref": "#31",
+        "line": 131
+      },
+      {
+        "ref": "#32",
+        "line": 132
+      },
+      {
+        "ref": "#33",
+        "line": 134
+      },
+      {
+        "ref": "#34",
+        "line": 135
+      },
+      {
+        "ref": "#35",
+        "line": 136
+      }
+    ]
+  }
+]
