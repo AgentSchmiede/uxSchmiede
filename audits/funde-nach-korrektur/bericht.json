@@ -1,0 +1,88 @@
+{
+  "tool": "audit-rules",
+  "coreVersion": "1.21.1",
+  "date": "2026-12-16T10:13:07.969Z",
+  "results": [
+    {
+      "summary": {
+        "file": "index.html",
+        "checklist": "audits/regeln-nach-korrektur/index.md",
+        "C": {
+          "error": 0,
+          "warning": 2,
+          "hint": 0
+        },
+        "rejected": 0,
+        "notCheckable": 38
+      },
+      "findings": [
+        {
+          "rule": "chip.nicht.1",
+          "quote": "Genau eine von wenigen Optionen ist gewählt",
+          "severity": "warning",
+          "ref": "#31",
+          "element": "<button class=\"chip chip--selected\" aria-pressed=\"true\"> „Alle“ (mit #32 „Research“, #33 „Workshops“)",
+          "message": "Drei Chips mit der Option „Alle“ deuten auf eine Auswahl von genau einer aus wenigen Optionen hin, dafür ist ein Segmented Control vorgesehen; ob Mehrfachauswahl gemeint ist, zeigt der Auszug nicht.",
+          "area": "C",
+          "source": "docs/components/chip.md:30",
+          "ruleText": "Situation: Genau eine von wenigen Optionen ist gewählt · Stattdessen: Segmented Control",
+          "title": "chip · Wann nicht verwenden"
+        },
+        {
+          "rule": "link-button.do.2",
+          "quote": "mit `href=\"#\"` als Button-Ersatz",
+          "severity": "warning",
+          "ref": "#12",
+          "element": "<a class=\"link-button link-button--m\" href=\"#\"> „Alle Leistungen ansehen“",
+          "message": "Der Link Button hat nur href=\"#\" und führt damit nirgendwohin; vermutlich ein Platzhalter der Vorschau, das echte Ziel fehlt.",
+          "area": "C",
+          "source": "docs/components/link-button.md:103",
+          "ruleText": "❌ **Don't:** `<a>` ohne `href` oder mit `href=\"#\"` als Button-Ersatz",
+          "title": "link-button · Do / Don't"
+        }
+      ],
+      "rejected": [],
+      "notCheckable": [
+        "global.1",
+        "global.3",
+        "global.4",
+        "global.5",
+        "global.6",
+        "global.7",
+        "global.8",
+        "global.9",
+        "global.10",
+        "global.11",
+        "alert.a11y.2",
+        "button.a11y.1",
+        "button.a11y.2",
+        "button.a11y.3",
+        "button.do.8",
+        "card.a11y.3",
+        "checkbox.a11y.1",
+        "checkbox.a11y.2",
+        "checkbox.a11y.3",
+        "checkbox.do.3",
+        "chip.a11y.2",
+        "chip.a11y.3",
+        "chip.do.1",
+        "chip.do.2",
+        "form-field.raster.6",
+        "form-field.text.4",
+        "form-field.a11y.3",
+        "form-field.a11y.4",
+        "form-field.a11y.5",
+        "form-field.do.3",
+        "form-field.do.5",
+        "form-field.do.6",
+        "form-field.do.7",
+        "header.a11y.2",
+        "link-button.a11y.2",
+        "link-button.a11y.4",
+        "toggle.a11y.1",
+        "toggle.a11y.2"
+      ],
+      "unknownNotCheckable": []
+    }
+  ]
+}
