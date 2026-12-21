@@ -119,6 +119,7 @@
   --color-scrim-start: rgba(0, 0, 0, 0.4); /** Abdunklung über Fotos, Startpunkt eines Verlaufs (40 % Schwarz), damit heller Text darauf lesbar bleibt. HALBTRANSPARENT (keine Ramp-Ref). */
   --color-scrim-end: rgba(0, 0, 0, 0); /** Endpunkt des Scrim-Verlaufs (transparent). */
   --color-danger-text: #a3172f; /** Etwas dunkler als Rot 600 des Core, damit Fehlertext auch auf Sand 4.5:1 hat. */
+  --color-segmented-selected-border: rgba(0, 0, 0, 0); /** Segmented Control: Rahmen rundum das gewählte Segment (borderWidth.control, innen liegend). Standard unsichtbar; UXSchmiede: color.selected.border (Ink). */
   --space-100: 0.25rem; /** Roh-Leiter, kleinste Stufe (z. B. Innenabstand einer Pille). */
   --space-200: 0.5rem; /** Roh-Leiter. */
   --space-300: 0.75rem; /** Roh-Leiter. */
@@ -164,21 +165,27 @@
   --size-status-dot: 0.375rem; /** Punkt im Status Chip. */
   --size-dot: 0.625rem; /** Punkt-Indikator (Carousel-Pagination), sichtbare Größe. Trefferfläche: size.dot-target. */
   --size-dot-target: 1.5rem; /** Mindest-Trefferfläche kleiner Steuerpunkte (WCAG 2.5.8 Target Size, 24×24 CSS-px). */
+  --size-toggle-inset: 0.125rem; /** Abstand des Knopfs zur Schiene im Toggle, rundum. Knopf = toggleHeight - 2 × toggleInset. */
+  --size-header-brand-max: 5rem; /** Höchste Höhe des Logo-Bereichs im Header. Grenze für den Übergang beim Ein- und Ausblenden, keine sichtbare Größe. */
   --font-size-100: 0.6875rem; /** Typo-Roh-Leiter. */
   --font-size-200: 0.875rem; /** Typo-Roh-Leiter. */
   --font-size-300: 1rem; /** Typo-Roh-Leiter. */
   --font-size-400: 1.125rem; /** Typo-Roh-Leiter. */
   --font-size-500: 1.5rem; /** Typo-Roh-Leiter. */
   --font-size-600: 2rem; /** Typo-Roh-Leiter. */
+  --font-size-700: 3rem; /** 48 px. Obergrenze des Heroshots (textStyle.heroshot). Brands mit größeren Überschriften setzen eigene Stufen. */
   --weight-regular: 400; /** Gewicht-Achse (frei kombinierbar). */
   --weight-medium: 500; /** Gewicht-Achse. */
   --weight-bold: 700; /** Gewicht-Achse. */
   --letter-spacing-caption: -0.01em; /** Leicht engeres Tracking für Captions in Gemischtschreibung (mit weight.medium). Wirkt kompakter, ohne Condensed-Schnitt. Nicht für Versalien. */
   --letter-spacing-caps: 0.08em; /** Tracking für Versalien-Text (Eyebrows, Section-Labels mit text-transform: uppercase). */
+  --letter-spacing-action: 0em; /** Sperrung der Beschriftung von Button und Link Button. Standard 0em. Brands mit Versalien-Buttons setzen hier den Wert von letterSpacing.caps (zusammen mit textTransform.action = uppercase). */
+  --text-transform-action: none; /** Schreibweise der Beschriftung von Button und Link Button. none = wie im Text geschrieben. Eine Brand mit Versalien-Buttons setzt uppercase und letterSpacing.action. Gilt für alle Buttons der Brand, nicht pro Button. Wird in Figma übersprungen. */
   --font-family-heading: 'DM Sans', system-ui, sans-serif; /** Display/Heading-Familie: Kadwa (Serif), in Überschriften immer weight.bold (700). */
   --font-family-body: 'DM Sans', system-ui, sans-serif; /** Lauftext-Familie. */
   --font-family-caption: 'Inria Sans', system-ui, sans-serif; /** Captions, Subheadlines in Versalien. */
   --width-prose: 65ch; /** Lesebreite. */
+  --width-form: 30rem; /** Breite eines Formulars im Form Grid (ohne Innenabstand). Formulare stehen zentriert. Einzelne Felder außerhalb eines Formulars (z. B. eine Suche) richten sich nach size.field.max. */
   --width-content: 64rem; /** Inhaltsbereich. */
   --width-page: 80rem; /** Seitenbegrenzung. */
   --width-sidebar: 6.25rem; /** Schmale Sidebar-Leiste (Icon oben, Label darunter). */
@@ -186,6 +193,7 @@
   --border-width-default: 1px; /** Standard-Rahmenstärke, z. B. Secondary Button, Alert, Chip. */
   --border-width-control: 1px; /** Rand von Checkbox und Radio: 1 px, passend zum kantigen, feinen Look (entschieden 2026-12-07 in Figma). */
   --border-width-focus: 2px; /** Stärke des Fokusrings (focusVisible). */
+  --border-width-spinner: 2px; /** Strichstärke des Lade-Kringels (List Box Item). */
   --opacity-disabled: 0.5; /** Opacity für deaktivierte interaktive Elemente. */
   --opacity-muted: 0.5; /** Zurückgenommenes Element, das bedienbar bleibt, z. B. Chevron im Ruhezustand. Nicht für disabled. */
   --z-index-header: 100; /** Sticky Header. */
@@ -194,16 +202,21 @@
   --z-index-banner: 300; /** Schwebender Banner am unteren Rand. */
   --z-index-toast: 350; /** Toasts, über dem Banner, unter Overlays. */
   --z-index-overlay: 400; /** Mobil-Overlay der Navigation und modale Ebenen, über allem. */
+  --z-index-sidebar-drawer: 49; /** Drawer (Ebene 2) innerhalb der Sidebar-Leiste, unter dem Header. */
+  --z-index-sidebar-topbar: 60; /** Mobile Leiste über einer Seite mit Sidebar (sticky), unter dem Header. */
   --offset-icon-text: 2px; /** Optischer Versatz: Icon top-align mit der ersten Textzeile (line-height-Ausgleich). */
   --offset-focus: 2px; /** Abstand des Fokusrings zum Element. */
+  --offset-focus-tight: 1px; /** Engerer Abstand des Fokusrings für kleine Buttons im Feld (Löschen in der Combobox), damit der Ring im Feld bleibt. */
   --elevation-s: 0px 0px 4px 0px #00000018; /** Gleichmäßiger Halo (Licht von oben), für Teile von Controls (Toggle-Knopf) und Cards. Andere Content-Flächen haben keine Elevation. Dark Mode: Schatten tragen schlecht. */
   --elevation-m: 0px 4px 8px 0px #00000026; /** Elevation mittel, für schwebende Ebenen und Cards (z. B. beim Hover). Andere Content-Flächen haben keine Elevation. */
   --elevation-l: 0px 8px 24px 0px #0000002e; /** Elevation gross. Modals, Flyouts. */
+  --glow-action-primary-hover: none; /** Leuchten um Primary-Button und Primary-Link-Button beim Hover, zusätzlich zur dunkleren Fläche. Standard none (kein Leuchten). Eine Brand kann einen Schatten aus ihrer Akzentfarbe setzen, z. B. 0 0 20px 2px mit einer eigenen Glow-Farbe. Hebt keine Fläche an (keine Elevation), nur Rückmeldung beim Hover. Wird in Figma übersprungen. */
   --duration-100: 100ms; /** Primitive Dauer. In Components nur über motion.duration.* */
   --duration-150: 150ms; /** Primitive Dauer. In Components nur über motion.duration.* */
   --duration-200: 200ms; /** Primitive Dauer. In Components nur über motion.duration.* */
   --duration-300: 300ms; /** Primitive Dauer. In Components nur über motion.duration.* */
   --duration-800: 800ms; /** Primitive Dauer. In Components nur über motion.duration.* oder material.* */
+  --duration-2400: 2400ms; /** Sehr langsam: Lade-Kringel bei reduzierter Bewegung. */
   --material-background-dots-color: rgba(0, 0, 0, 0); /** Farbe der Punkte im Raster. Transparent = keine Punkte. Halbtransparent empfohlen, z. B. text.default mit 16–20 % Deckkraft. Nicht-Text, aber dekorativ: keine Kontrastpflicht, Text darüber muss 4.5:1 gegen die hellste Stelle halten. */
   --material-background-dots-size: 0.125rem; /** Durchmesser eines Punkts. */
   --material-background-dots-spacing: 2.5rem; /** Abstand der Punkte = Kantenlänge einer Rasterzelle. Das Hover-Gitter nutzt dieselbe Zelle. */
@@ -302,10 +315,8 @@
   --space-layout-gutter: var(--space-500); /** Horizontaler Seitenrand (links/rechts), z. B. Header-Padding. */
   --size-button-s: var(--size-control-m); /** Button-Höhe S = Standard. Immer gleich hoch wie alle Controls (size.control.m), damit beides in einer Reihe kombinierbar ist. */
   --size-target: var(--size-control-m); /** Mindesthöhe der Trefferfläche jedes Controls (application.md, Mindesthöhe und Trefferfläche). Controls, die sichtbar kleiner sind (Checkbox, Radio, Toggle, Chip, Schließen im Toast, Carousel-Punkte), bekommen eine unsichtbare Fläche per ::after, die nach oben und unten auf diese Höhe reicht. Sichtbar ändert sich nichts. */
-  --text-style-heroshot: clamp(var(--font-size-500), 3.2vw, 3rem)/1.1 var(--font-family-heading); /** Nur für die H1 im Hero. Fluid zwischen fontSize.500 (24px) und 48px über die Viewport-Breite. Gewicht separat. */
-  --text-style-headline-s: var(--font-size-400)/1.3 var(--font-family-heading); /** Headline klein. Heading-Familie, 18px. */
-  --text-style-headline-m: var(--font-size-500)/1.3 var(--font-family-heading); /** Headline mittel. Heading-Familie, 24px. */
-  --text-style-headline-l: var(--font-size-600)/1.3 var(--font-family-heading); /** Headline gross. Heading-Familie, 32px. */
+  --font-family-condensed: var(--font-family-heading); /** Schmale Familie für Überschriften (textStyle.headline.*) und für Text, der condensed erscheinen soll. Im Core = font.family.heading. Eine Brand mit schmalem Schnitt setzt ihn hier (Paw Holidays: Barlow Condensed). Der Heroshot nutzt font.family.heading, also die normale Breite. */
+  --text-style-heroshot: clamp(var(--font-size-500), 3.2vw, var(--font-size-700))/1.1 var(--font-family-heading); /** Nur für die H1 im Hero. Fluid zwischen fontSize.500 (24px) und fontSize.700 (48px) über die Viewport-Breite. Gewicht separat. */
   --text-style-title-s: var(--font-size-200)/1.4 var(--font-family-heading); /** Title klein. Heading-Familie, 14px. */
   --text-style-title-m: var(--font-size-300)/1.4 var(--font-family-heading); /** Heading-Familie. Grösse 16 (beschlossen). */
   --text-style-title-l: var(--font-size-400)/1.4 var(--font-family-heading); /** Heading-Familie. Grösse 18 (beschlossen). */
@@ -320,6 +331,8 @@
   --motion-duration-fast: var(--duration-150); /** Für größere Elemente, die verschwinden, z. B. Dialog. */
   --motion-duration-moderate: var(--duration-200); /** Fokus, Disabled. */
   --motion-duration-slow: var(--duration-300); /** Elemente, die erscheinen oder verschwinden, z. B. der Spinner im Ladezustand. */
+  --motion-duration-spin: var(--duration-800); /** Eine Umdrehung des Lade-Kringels (List Box Item). */
+  --motion-duration-spin-reduced: var(--duration-2400); /** Eine Umdrehung des Lade-Kringels bei prefers-reduced-motion. */
   --material-grid-fade: var(--duration-800); /** Wie lange eine aufleuchtende Nachbarzelle des Hover-Gitters zum Verblassen braucht. */
   --color-text-accent1: var(--color-text-default); /** Text auf Akzentflächen (Flag, aktive Navigation, Avatar highlight): Ink wie text.default (entschieden 2026-12-11). Gelb trägt keine farbige Schrift. */
   --color-text-accent2-on-variant: var(--color-text-accent2); /** accent2 (Links) auf bg.variant. Standard = text.accent2; bei getöntem bg.variant dunklere Stufe setzen (>=4.5:1). */
@@ -330,17 +343,26 @@
   --color-indicator-hover: var(--color-border-accent1); /** Punkt-Indikator unter dem Zeiger. */
   --color-indicator-current: var(--color-fill-accent1-solid); /** Aktueller Punkt („wo bin ich“, ADR 0007). */
   --color-indicator-border: var(--color-action-primary-border); /** Ink-Rand um den gelben aktuellen Punkt, sonst auf Weiß kaum sichtbar. */
+  --color-segmented-selected-fill: var(--color-fill-accent2-subtle); /** Segmented Control: Fläche des gewählten Segments. Eine Brand kann sie auf transparent setzen und nur den Rahmen zeigen (UXSchmiede). */
+  --color-segmented-selected-indicator: var(--color-border-accent2); /** Segmented Control: Unterstrich (size.indicator) unter dem gewählten Segment. transparent = kein Unterstrich. */
   --color-progress-track: var(--color-nav-current-fill); /** Schiene fast schwarz (Ink, wie navCurrent.fill), der gelbe Balken hebt sich klar ab (entschieden 2026-12-11, vorher Grau accent2.400). */
   --color-progress-track-border: var(--color-border-accent1); /** Ink-Rand um die Schiene. */
   --color-avatar-info-border: var(--color-border-contrast); /** Rand des Avatars im Ton info (entschieden 2026-12-07 in Figma). */
+  --color-avatar-info-fill: var(--color-fill-accent2-subtle); /** Fläche des Avatars im Ton info. Muss sich vom Untergrund abheben (bg.default und surface.default), nicht 3:1, aber deutlich sichtbar. Ist fill.accent2.subtle zu blass, stellt die Brand eine kräftigere Stufe ein (Paw Holidays: accent2.200). */
+  --color-avatar-info-on-fill: var(--color-text-accent2); /** Initialen und Icon auf avatar.info.fill, mindestens 4.5:1. */
+  --color-avatar-highlight-fill: var(--color-fill-accent1-subtle); /** Fläche des Avatars im Ton highlight. Muss sich vom Untergrund abheben (bg.default und surface.default), nicht 3:1, aber deutlich sichtbar. Ist fill.accent1.subtle zu blass, stellt die Brand eine kräftigere Stufe ein (Paw Holidays: accent1.200). */
   --space-inset-card: var(--space-inset-sm); /** Card links/rechts bis 360 px Breite: 12 px (entschieden 2026-12-11, vorher 8 px). */
   --space-inset-card-m: var(--space-inset-m); /** Card links/rechts ab 361 px Breite: 16 px (entschieden 2026-12-09). */
   --space-inset-card-l: var(--space-inset-l); /** Card links/rechts ab 600 px Breite: 24 px (entschieden 2026-12-09). */
   --space-inset-card-block: var(--space-inset-sm); /** Card oben/unten 12 px, seitlich 8 px (Lisa in Figma, 2026-12-09). */
   --space-inset-toast-end: var(--space-inset-sm); /** Toast rechts 12 px (Lisa in Figma, 2026-12-09). */
   --space-inset-chip: var(--space-inset-sm); /** Filter-Chip links und rechts 12 px (Lisa in Figma, 2026-12-09). */
+  --text-style-headline-s: var(--font-size-400)/1.3 var(--font-family-condensed); /** Headline klein. Heading-Familie, 18px. */
+  --text-style-headline-m: var(--font-size-500)/1.3 var(--font-family-condensed); /** Headline mittel. Heading-Familie, 24px. */
+  --text-style-headline-l: var(--font-size-600)/1.3 var(--font-family-condensed); /** Headline gross. Heading-Familie, 32px. */
   --material-background-base: var(--color-bg-default); /** Grundfarbe der Hintergrundfläche (Standard bg.default). Darauf liegen die Ebenen, in sie läuft die Vignette aus. Liegt der Hintergrund auf bg.variant, dort überschreiben. */
   --material-container-base: var(--color-surface-variant); /** Grundfarbe des Containers (Standard surface.variant). Darauf liegen die Ebenen, in sie läuft die Vignette aus. */
   --material-card-base: var(--color-surface-default); /** Grundfarbe der Card (Standard surface.default, wie die Card selbst). Darauf liegen die Ebenen, in sie läuft die Vignette aus. */
   --color-text-accent1-on-variant: var(--color-text-accent1); /** accent1 als Text auf bg.variant. Standard = text.accent1; eine Brand setzt eine dunklere Stufe, wenn ihr bg.variant getönt ist und sonst 4.5:1 nicht reicht. */
+  --color-avatar-highlight-on-fill: var(--color-text-accent1); /** Initialen und Icon auf avatar.highlight.fill, mindestens 4.5:1. */
 }
